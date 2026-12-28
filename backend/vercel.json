@@ -1,0 +1,23 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci",
+  "buildCommand": "npx prisma generate && npm run build",
+  "outputDirectory": "vercel-static",
+  "functions": {
+    "api/index.mjs": { "maxDuration": 300, "includeFiles": "{dist,prisma}/**" }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/api/index.mjs"
+    }
+  ],
+  "schedules": {
+    "refresh": {
+      "schedule": "*/15 * * * *",
+      "path": "/cron/refresh",
+      "requestMethod": "GET"
+    }
+  }
+}

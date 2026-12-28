@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>ApplyMate</title>
+  <rect width="64" height="64" rx="18" fill="#17231f"/>
+  <path d="M14 46 L32 14 L50 46" fill="none" stroke="#d8ee7c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="40" r="9" fill="#d8ee7c"/>
+  <path d="M28 40 l3 3 l5.5 -6" fill="none" stroke="#17231f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

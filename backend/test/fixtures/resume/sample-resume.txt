@@ -1,0 +1,16 @@
+Asha Mehta
+Software Developer
+📱 +91-90000-00000 • ✉ asha.mehta@example.com • Surat 395001
+SKILLS
+Backend: Node.js, Nest, Express, REST APIs, GraphQL, Microservices
+Databases: PostgreSQL, MongoDB
+DevOps: Docker, AWS (EC2, S3)
+WORK EXPERIENCE
+Example Payments, India (Remote) — Software Developer — 2021 - PRESENT
+● Built payment processing services in Node.js and NestJS handling 2 million
+transactions a month.
+● Reduced API response time by 40% by adding Redis caching and query
+tuning in PostgreSQL.
+● Designed GraphQL APIs used by three mobile apps.
+Example Labs — Junior Developer — 2019 - 2021
+● Wrote REST APIs with Express and MongoDB for an online store.

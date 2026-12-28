@@ -1,0 +1,26 @@
+# SITE_ADDRESS is a domain (applymate.example.com: Caddy gets a free
+# Let's Encrypt certificate) or ":80" for plain HTTP on a trusted network.
+{$SITE_ADDRESS} {
+	encode zstd gzip
+
+	# /api/* goes straight to the backend with the prefix removed. Bodies are
+	# streamed (1 GB recordings) and there is no response time limit (Refresh).
+	handle_path /api/* {
+		reverse_proxy backend:3004 {
+			flush_interval -1
+		}
+	}
+
+	handle {
+		reverse_proxy frontend:3000
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+}

@@ -1,0 +1,367 @@
+{
+ "offset": 0,
+ "limit": 100,
+ "totalFound": 6,
+ "content": [
+  {
+   "id": "744000168800351",
+   "name": "Senior Graphic Designer",
+   "uuid": "dbd59b58-4cc9-47c4-af38-0f0d32396da7",
+   "jobAdId": "1a89ad2e-82e2-4dc7-a05f-f48cb2f9f5d0",
+   "defaultJobAd": false,
+   "refNumber": "P103358",
+   "company": {
+    "identifier": "Freshworks",
+    "name": "Freshworks"
+   },
+   "releasedDate": "2026-12-23T18:55:24.865Z",
+   "location": {
+    "city": "Boston",
+    "region": "MA",
+    "country": "us",
+    "postalCode": "02108",
+    "remote": false,
+    "hybrid": true,
+    "hybridDescription": "Tu-Th In-Office (M/F WFH)",
+    "fullLocation": "Boston, MA, United States"
+   },
+   "industry": {
+    "id": "it_and_services",
+    "label": "Information Technology And Services"
+   },
+   "department": {},
+   "function": {
+    "id": "other",
+    "label": "Other"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "mid_senior_level",
+    "label": "Mid-Senior Level"
+   },
+   "customField": [
+    {
+     "fieldId": "618bba30fa9dfa25d877c58b",
+     "fieldLabel": "Brands",
+     "valueId": "default",
+     "valueLabel": "Freshworks"
+    },
+    {
+     "fieldId": "COUNTRY",
+     "fieldLabel": "Country/Region",
+     "valueId": "us",
+     "valueLabel": "United States"
+    }
+   ],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/Freshworks/postings/744000168800351",
+   "language": {
+    "code": "en",
+    "label": "English",
+    "labelNative": "English (US)"
+   }
+  },
+  {
+   "id": "744000168700409",
+   "name": "Senior SOC Analyst",
+   "uuid": "c0086d83-c1ae-4afc-8d5c-adb044172102",
+   "jobAdId": "920d93e3-115c-477b-b59b-ea027dbc35ed",
+   "defaultJobAd": true,
+   "refNumber": "P-1008962_1",
+   "company": {
+    "identifier": "Freshworks",
+    "name": "Freshworks"
+   },
+   "releasedDate": "2026-12-23T09:02:34.025Z",
+   "location": {
+    "city": "Bengaluru",
+    "country": "in",
+    "remote": false,
+    "hybrid": false,
+    "fullLocation": "Bengaluru, , India"
+   },
+   "industry": {
+    "id": "it_and_services",
+    "label": "Information Technology And Services"
+   },
+   "department": {},
+   "function": {
+    "id": "other",
+    "label": "Other"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "associate",
+    "label": "Associate"
+   },
+   "customField": [
+    {
+     "fieldId": "618bba30fa9dfa25d877c58b",
+     "fieldLabel": "Brands",
+     "valueId": "default",
+     "valueLabel": "Freshworks"
+    },
+    {
+     "fieldId": "COUNTRY",
+     "fieldLabel": "Country/Region",
+     "valueId": "in",
+     "valueLabel": "India"
+    }
+   ],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/Freshworks/postings/744000168700409",
+   "language": {
+    "code": "en",
+    "label": "English",
+    "labelNative": "English (US)"
+   }
+  },
+  {
+   "id": "744000167947439",
+   "name": "RVP Sales, Vertical Industry",
+   "uuid": "c3566fed-b0e0-4d66-a90e-1752e601e198",
+   "jobAdId": "0c0736ce-844b-42c7-8902-c4d69d676ed2",
+   "defaultJobAd": true,
+   "refNumber": "P103355",
+   "company": {
+    "identifier": "Freshworks",
+    "name": "Freshworks"
+   },
+   "releasedDate": "2026-12-18T18:27:46.212Z",
+   "location": {
+    "city": "Chicago",
+    "region": "Illinois",
+    "country": "us",
+    "remote": true,
+    "hybrid": false,
+    "fullLocation": "Chicago, Illinois, United States"
+   },
+   "industry": {
+    "id": "it_and_services",
+    "label": "Information Technology And Services"
+   },
+   "department": {},
+   "function": {
+    "id": "other",
+    "label": "Other"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "director",
+    "label": "Director"
+   },
+   "customField": [
+    {
+     "fieldId": "618bba30fa9dfa25d877c58b",
+     "fieldLabel": "Brands",
+     "valueId": "default",
+     "valueLabel": "Freshworks"
+    },
+    {
+     "fieldId": "COUNTRY",
+     "fieldLabel": "Country/Region",
+     "valueId": "us",
+     "valueLabel": "United States"
+    }
+   ],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/Freshworks/postings/744000167947439",
+   "language": {
+    "code": "en",
+    "label": "English",
+    "labelNative": "English (US)"
+   }
+  },
+  {
+   "id": "744000164377358",
+   "name": "Lead Software Engineer - Site Reliability",
+   "uuid": "8d5b8bc7-4882-41bf-a872-c3695345f56d",
+   "jobAdId": "fb29c313-53d2-49ad-9b7b-653dc30dc925",
+   "defaultJobAd": true,
+   "refNumber": "P-1010877_1",
+   "company": {
+    "identifier": "Freshworks",
+    "name": "Freshworks"
+   },
+   "releasedDate": "2026-11-30T18:34:55.023Z",
+   "location": {
+    "city": "San Mateo",
+    "region": "CA",
+    "country": "us",
+    "remote": false,
+    "hybrid": true,
+    "hybridDescription": "3x a week onsite Tue-Thur",
+    "fullLocation": "San Mateo, CA, United States"
+   },
+   "industry": {
+    "id": "it_and_services",
+    "label": "Information Technology And Services"
+   },
+   "department": {},
+   "function": {
+    "id": "other",
+    "label": "Other"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "mid_senior_level",
+    "label": "Mid-Senior Level"
+   },
+   "customField": [
+    {
+     "fieldId": "618bba30fa9dfa25d877c58b",
+     "fieldLabel": "Brands",
+     "valueId": "default",
+     "valueLabel": "Freshworks"
+    },
+    {
+     "fieldId": "COUNTRY",
+     "fieldLabel": "Country/Region",
+     "valueId": "us",
+     "valueLabel": "United States"
+    }
+   ],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/Freshworks/postings/744000164377358",
+   "language": {
+    "code": "en",
+    "label": "English",
+    "labelNative": "English (US)"
+   }
+  },
+  {
+   "id": "744000163994059",
+   "name": "Senior Engineering Manager - Billing Platform",
+   "uuid": "1fe9d93a-d1b9-4dc2-89f8-a3f7be7d7809",
+   "jobAdId": "8e76343e-f703-4225-85e7-7890e2e50524",
+   "defaultJobAd": true,
+   "refNumber": "REF3747C",
+   "company": {
+    "identifier": "Freshworks",
+    "name": "Freshworks"
+   },
+   "releasedDate": "2026-11-27T09:21:39.234Z",
+   "location": {
+    "city": "Bengaluru",
+    "region": "KA",
+    "country": "in",
+    "remote": false,
+    "hybrid": false,
+    "latitude": "12.9715987",
+    "longitude": "77.5945627",
+    "fullLocation": "Bengaluru, KA, India"
+   },
+   "industry": {
+    "id": "it_and_services",
+    "label": "Information Technology And Services"
+   },
+   "department": {},
+   "function": {
+    "id": "information_technology",
+    "label": "Information Technology"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "mid_senior_level",
+    "label": "Mid-Senior Level"
+   },
+   "customField": [
+    {
+     "fieldId": "618bba30fa9dfa25d877c58b",
+     "fieldLabel": "Brands",
+     "valueId": "default",
+     "valueLabel": "Freshworks"
+    },
+    {
+     "fieldId": "COUNTRY",
+     "fieldLabel": "Country/Region",
+     "valueId": "in",
+     "valueLabel": "India"
+    }
+   ],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/Freshworks/postings/744000163994059",
+   "language": {
+    "code": "en",
+    "label": "English",
+    "labelNative": "English (US)"
+   }
+  },
+  {
+   "id": "744000163810609",
+   "name": "Senior Staff Engineer - Site Reliability",
+   "uuid": "bd20ce43-6648-42af-8069-4aef69641e6f",
+   "jobAdId": "683af8ab-c5f4-48ed-b06d-89acf8e38ff2",
+   "defaultJobAd": true,
+   "refNumber": "P-1000828_1",
+   "company": {
+    "identifier": "Freshworks",
+    "name": "Freshworks"
+   },
+   "releasedDate": "2026-11-26T06:26:16.357Z",
+   "location": {
+    "city": "Hyderabad",
+    "region": "TS",
+    "country": "in",
+    "remote": false,
+    "hybrid": false,
+    "latitude": "17.406498",
+    "longitude": "78.47724389999999",
+    "fullLocation": "Hyderabad, TS, India"
+   },
+   "industry": {
+    "id": "it_and_services",
+    "label": "Information Technology And Services"
+   },
+   "department": {},
+   "function": {
+    "id": "other",
+    "label": "Other"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "mid_senior_level",
+    "label": "Mid-Senior Level"
+   },
+   "customField": [
+    {
+     "fieldId": "618bba30fa9dfa25d877c58b",
+     "fieldLabel": "Brands",
+     "valueId": "default",
+     "valueLabel": "Freshworks"
+    },
+    {
+     "fieldId": "COUNTRY",
+     "fieldLabel": "Country/Region",
+     "valueId": "in",
+     "valueLabel": "India"
+    }
+   ],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/Freshworks/postings/744000163810609",
+   "language": {
+    "code": "en",
+    "label": "English",
+    "labelNative": "English (US)"
+   }
+  }
+ ]
+}

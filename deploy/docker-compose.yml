@@ -1,0 +1,104 @@
+# The whole ApplyMate stack for a server (docs/deployment.md):
+# Caddy (HTTPS) -> frontend (Next.js) and /api -> backend (NestJS) -> Postgres.
+# Ollama runs the embedding model (and the chat model if LLM_PROVIDER=ollama).
+#
+#   cd deploy && cp .env.example .env   # then fill it in
+#   docker compose up -d --build
+#
+# This is a separate project ("applymate-server") from ../docker-compose.yml,
+# which runs the local development database. Only Caddy publishes ports.
+name: applymate-server
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: applymate
+      POSTGRES_USER: applymate
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in deploy/.env}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ../backend/docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U applymate -d applymate"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    volumes:
+      - ollama-models:/root/.ollama
+
+  backend:
+    build: ../backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://applymate:${POSTGRES_PASSWORD}@postgres:5432/applymate?schema=public
+      PUBLIC_URL: ${PUBLIC_URL:?Set PUBLIC_URL in deploy/.env}
+      CORS_ORIGINS: ${PUBLIC_URL}
+      AUTH_MODE: google
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      SIGNUP_MODE: ${SIGNUP_MODE:-allowlist}
+      ALLOWED_EMAILS: ${ALLOWED_EMAILS:-}
+      BLOCKED_EMAILS: ${BLOCKED_EMAILS:-}
+      LOCAL_OWNER_EMAIL: ${LOCAL_OWNER_EMAIL:-}
+      COOKIE_SECURE: ${COOKIE_SECURE:-}
+      LLM_PROVIDER: ${LLM_PROVIDER:-openai}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.groq.com/openai/v1}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_REASONING_EFFORT: ${LLM_REASONING_EFFORT:-}
+      VISION_MODEL: ${VISION_MODEL:-}
+      LLM_FALLBACK_BASE_URL: ${LLM_FALLBACK_BASE_URL:-}
+      LLM_FALLBACK_API_KEY: ${LLM_FALLBACK_API_KEY:-}
+      LLM_FALLBACK_MODEL: ${LLM_FALLBACK_MODEL:-}
+      LLM_FALLBACK_VISION_MODEL: ${LLM_FALLBACK_VISION_MODEL:-}
+      AI_DAILY_LIMIT: ${AI_DAILY_LIMIT:-}
+      OLLAMA_URL: http://ollama:11434
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-ollama}
+      EMBEDDING_BASE_URL: ${EMBEDDING_BASE_URL:-}
+      EMBEDDING_API_KEY: ${EMBEDDING_API_KEY:-}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-nomic-embed-text}
+      CLOUDFLARE_ACCOUNT_ID: ${CLOUDFLARE_ACCOUNT_ID:-}
+      ADZUNA_APP_ID: ${ADZUNA_APP_ID:-}
+      ADZUNA_APP_KEY: ${ADZUNA_APP_KEY:-}
+    volumes:
+      - app-data:/data
+
+  frontend:
+    build: ../frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      BACKEND_INTERNAL_URL: http://backend:3004
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [frontend, backend]
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:?Set SITE_ADDRESS in deploy/.env}
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+      - "${HTTPS_PORT:-443}:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  postgres-data:
+  ollama-models:
+  app-data:
+  caddy-data:
+  caddy-config:

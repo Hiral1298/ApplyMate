@@ -1,0 +1,2 @@
+ALTER TABLE "resumes" ADD COLUMN IF NOT EXISTS "textHash" TEXT;
+ALTER TABLE "jobs" ADD COLUMN IF NOT EXISTS "embeddingTextHash" TEXT;

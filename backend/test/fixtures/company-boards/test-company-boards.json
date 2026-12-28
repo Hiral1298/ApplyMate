@@ -1,0 +1,8 @@
+{
+  "careem": { "name": "Careem", "system": "greenhouse", "board": "careem" },
+  "talabat": { "name": "Talabat", "system": "smartrecruiters", "board": "DeliveryHero", "query": "talabat", "brand": "talabat" },
+  "kitopi": { "name": "Kitopi", "system": "workable", "board": "kitopi" },
+  "propertyfinder": { "name": "Property Finder", "system": "lever", "board": "propertyfinder" },
+  "sarwa": { "name": "Sarwa", "system": "ashby", "board": "sarwa" },
+  "g42": { "name": "G42", "system": "smartrecruiters", "board": "G42", "enabled": false }
+}

@@ -1,0 +1,35 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Resume storage
+/storage/resumes/
+
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+
+# Logs and local files
+*.log
+.DS_Store
+
+# Screen recordings (Video Q&A)
+/storage/recordings/
+
+# Database backups (contain all saved data)
+/backups/
+
+# All local storage (resumes, recordings)
+/storage/
+
+# Next.js build folders, including test builds (.next-e2e, .next-build-check)
+.next*/
+
+# Test output
+test-results/
+playwright-report/
+
+# Local Claude Code settings
+.claude/settings.local.json

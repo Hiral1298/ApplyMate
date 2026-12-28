@@ -1,0 +1,13 @@
+Senior Node.js Developer
+Acme Fintech Pvt Ltd
+Location: Ahmedabad, Gujarat, India (Hybrid)
+Salary: ₹ 25,00,000 - 35,00,000 per year
+
+About the role
+We are hiring a Senior Node.js Developer to build payment APIs with NestJS, TypeScript and PostgreSQL. Experience with Redis and AWS is a plus.
+
+Requirements
+- 5+ years of backend development with Node.js
+- NestJS, TypeScript, PostgreSQL, Docker
+
+Send your CV to priya.recruiter@acmefintech.example

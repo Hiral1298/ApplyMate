@@ -1,0 +1,143 @@
+{
+ "user": {
+  "about": "This account automatically submits a &#x27;Who is Hiring?&#x27; post at 11 AM Eastern time on the first weekday of every month.",
+  "created": 1287610767,
+  "id": "whoishiring",
+  "karma": 50243,
+  "submitted": [
+   50716606,
+   50716605,
+   50338728,
+   50338726,
+   49922569,
+   49922568
+  ]
+ },
+ "thread": {
+  "by": "whoishiring",
+  "descendants": 398,
+  "id": 50716606,
+  "kids": [
+   50718487,
+   50899659,
+   50739101,
+   50735998,
+   50734347,
+   50717068,
+   50733378,
+   50903989
+  ],
+  "score": 246,
+  "text": "Please state the location and include REMOTE for remote work, REMOTE (US)\nor similar if the country is restricted, and ONSITE when remote work is <i>not</i> an option.<p>Please only post if you personally are part of the hiring company—no\nrecruiting firms or job boards. One post per company. If it isn&#x27;t a household name,\nexplain what your company does.<p>Please only post if you are actively filling a position and are committed\nto replying to applicants.<p>Commenters: please don&#x27;t reply to job posts to complain about\nsomething. It&#x27;s off topic here.<p>Readers: please only email if you are personally interested in the job.<p>Searchers: try <a href=\"https:&#x2F;&#x2F;gethnjobs.com&#x2F;\" rel=\"nofollow\">https:&#x2F;&#x2F;gethnjobs.com&#x2F;</a>, <a href=\"https:&#x2F;&#x2F;hnwork.app\" rel=\"nofollow\">https:&#x2F;&#x2F;hnwork.app</a>,\n<a href=\"https:&#x2F;&#x2F;dheerajck.github.io&#x2F;hnwhoishiring&#x2F;\" rel=\"nofollow\">https:&#x2F;&#x2F;dheerajck.github.io&#x2F;hnwhoishiring&#x2F;</a>, <a href=\"http:&#x2F;&#x2F;nchelluri.github.io&#x2F;hnjobs&#x2F;\" rel=\"nofollow\">http:&#x2F;&#x2F;nchelluri.github.io&#x2F;hnjobs&#x2F;</a>,\n<a href=\"https:&#x2F;&#x2F;hnjobs.emilburzo.com\" rel=\"nofollow\">https:&#x2F;&#x2F;hnjobs.emilburzo.com</a>.<p>Don&#x27;t miss this other fine thread: <i>Who wants to be hired?</i> <a href=\"https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50716605\">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50716605</a>",
+  "time": 1796140900,
+  "title": "Ask HN: Who is hiring? (December 2026)",
+  "type": "story"
+ },
+ "comments": {
+  "50718487": {
+   "by": "lulitether",
+   "id": 50718487,
+   "kids": [
+    50734466
+   ],
+   "parent": 50716606,
+   "text": "Tether &#x2F; Holepunch – Senior Node.js Software Engineer – 100% Remote Worldwide<p>Tether is looking for a Senior Node.js Software Engineer to join the Holepunch team and help build and maintain its P2P technology stack.<p>What you&#x27;ll do:<p>Develop and maintain core P2P infrastructure.\nContribute to an ecosystem of 1,500+ public npm modules.\nBuild scalable, modular Node.js applications.\nOptimize distributed systems and network performance.\nRequirements:<p>Strong production experience with Node.js.\nExperience with modular architectures and npm packages.\nSolid testing and debugging skills.\nKnowledge or interest in P2P and distributed systems.\nNice to have: C&#x2F;C++, networking protocols, and open-source contributions.<p>Apply: <a href=\"https:&#x2F;&#x2F;careers.tether.io&#x2F;o&#x2F;senior-nodejs-software-engineer-holepunch-100-remote-worldwide\" rel=\"nofollow\">https:&#x2F;&#x2F;careers.tether.io&#x2F;o&#x2F;senior-nodejs-software-engineer-...</a>",
+   "time": 1796147904,
+   "type": "comment"
+  },
+  "50899659": {
+   "by": "InstaSupply",
+   "id": 50899659,
+   "kids": [
+    50907321
+   ],
+   "parent": 50716606,
+   "text": "InstaSupply | Senior Backend Engineer (Postgres &amp; Supabase) | REMOTE (India) | Full-time | ₹12–18 LPA | <a href=\"https:&#x2F;&#x2F;instasupply.ca\" rel=\"nofollow\">https:&#x2F;&#x2F;instasupply.ca</a><p>We run a live marketplace platform with customer, partner and driver apps, a web app, an admin panel, card payments and real-time deliveries.<p>Looking for 4+ years building production backends. Deep PostgreSQL: Row Level Security, policies, functions, query performance. Real Supabase work: Auth, Edge Functions, Storage. Stripe (payments, refunds, payouts) is a plus. You&#x27;d own the whole backend end to end, using AI tools to move fast.<p>Apply to redacted@example.com with: your CV, your GitHub, a live Supabase project you built and what your part was, and your expected pay and notice period.",
+   "time": 1797297166,
+   "type": "comment"
+  },
+  "50739101": {
+   "by": "ananthakumaran",
+   "id": 50739101,
+   "kids": [
+    50770656
+   ],
+   "parent": 50716606,
+   "text": "Scripbox | Software Engineer (Backend) | Bangalore, India | ONSITE | Full-time<p>Scripbox (<a href=\"https:&#x2F;&#x2F;scripbox.com\" rel=\"nofollow\">https:&#x2F;&#x2F;scripbox.com</a>) is a digital wealth management company based in India.<p>We are a small engineering team looking for a backend developer with 3–6 years of experience. We primarily use Elixir, with some of our older systems written in Ruby. Experience with either language is good to have, but not a requirement. We value strong engineering fundamentals over experience with a specific language or framework.<p>Being a small team, we expect engineers to take end-to-end ownership of what they build. We are looking for someone with strong backend engineering skills and a breadth of knowledge beyond application development, including an understanding of CI&#x2F;CD, monitoring and running systems in production.<p>Job details and application:<p><a href=\"https:&#x2F;&#x2F;scripbox.darwinbox.in&#x2F;ms&#x2F;candidatev2&#x2F;main&#x2F;careers&#x2F;jobDetails&#x2F;a6b001248e13fd?from=all&amp;utm_source=hackernews&amp;utm_medium=job_board\" rel=\"nofollow\">https:&#x2F;&#x2F;scripbox.darwinbox.in&#x2F;ms&#x2F;candidatev2&#x2F;main&#x2F;careers&#x2F;jo...</a>",
+   "time": 1796259432,
+   "type": "comment"
+  },
+  "50735998": {
+   "by": "john-the-marker",
+   "id": 50735998,
+   "kids": [
+    50833815,
+    50737645,
+    50737655,
+    50742714
+   ],
+   "parent": 50716606,
+   "text": "Marker Learning | Senior Full-Stack Engineer (Frontend-Leaning) | Full-time | Remote, US only | $180k–$220k | <a href=\"https:&#x2F;&#x2F;www.markerlearning.com\" rel=\"nofollow\">https:&#x2F;&#x2F;www.markerlearning.com</a>\nWe’re building the Marker Method, a digital assessment platform that helps clinicians understand how students learn. It brings together interactive assessments, automated scoring, and tools for interpreting results. Our norming study is underway, and we’re building toward launch.<p>We’re looking for a frontend-leaning full-stack engineer to join our small engineering team. You’ll build student-facing assessment experiences and clinician tools, with ownership across the frontend and the systems behind it.<p>Strong TypeScript, React, and Next.js experience is especially relevant. We care about product judgment, thoughtful UI, and the ability to take an ambiguous problem through to working software. You should be comfortable working independently, making sensible technical decisions, and writing code every day.<p>If you enjoy getting the details right on software that students and clinicians actually use, we’d love to talk.<p>Apply: [redacted@example.com] with your personal portfolio website and a little about something you’ve built.",
+   "time": 1796244828,
+   "type": "comment"
+  },
+  "50734347": {
+   "by": "calvinbarker",
+   "id": 50734347,
+   "kids": [
+    50740292
+   ],
+   "parent": 50716606,
+   "text": "Rho | Software Engineer | NYC (Soho) | ONSITE | Full-time | $170K-$270K + equity | <a href=\"https:&#x2F;&#x2F;rho.co&#x2F;\" rel=\"nofollow\">https:&#x2F;&#x2F;rho.co&#x2F;</a>\nRho is the modern banking platform built for startups: open accounts, issue cards, manage expenses, pay bills, and close the books in one connected platform with real human support.<p>We&#x27;re hiring engineers who want to own problems rather than be handed a slice of one. You&#x27;ll scope work, write the code, ship it, and sit in on customer calls to understand what actually needs to get better. If a problem touches the frontend today and the backend tomorrow, you go where it goes.<p>We&#x27;re looking for 5+ years of engineering experience in a fast-moving environment, comfort working across the stack, and real daily AI fluency. You&#x27;d rather get something in front of a user than spend another week making it perfect in a doc.<p>(Bonus: the office is dog-friendly.)<p>Please apply through this HN-specific link: <a href=\"https:&#x2F;&#x2F;jobs.ashbyhq.com&#x2F;rho&#x2F;6a9e17f7-7239-44f8-afc0-3988a237d8d4?utm_source=1kod3ZGGpq\" rel=\"nofollow\">https:&#x2F;&#x2F;jobs.ashbyhq.com&#x2F;rho&#x2F;6a9e17f7-7239-44f8-afc0-3988a23...</a>",
+   "time": 1796239108,
+   "type": "comment"
+  },
+  "50717068": {
+   "by": "ClearWatt",
+   "id": 50717068,
+   "kids": [
+    50765472,
+    50747405
+   ],
+   "parent": 50716606,
+   "text": "ClearWatt | Product Engineer | London, UK | ONSITE (in person, not remote) | Full-time | £40k–£60k<p>ClearWatt helps people understand electric vehicles and make confident decisions about them. We build battery health testing, diagnostics and digital products for EV owners, car dealers and enterprise partners.<p>We&#x27;re looking for a Product Engineer who understands customers and cares how products feel to use. Our users range from EV buyers to car dealers testing vehicles on the forecourt. You&#x27;ll find where their journeys confuse or slow people down, then design and ship the fixes. AI does much of the coding now, so we care most about judgment: knowing what to build, how it should work for the person using it, and whether it&#x27;s right once it ships.<p>Small team, direct access to customers and decision-makers. TypeScript, React, Next.js, Python, PostgreSQL helpful but not required.<p>This role is in person at our London office. You need to be based in or able to commute to London, with the right to work in the UK. We can&#x27;t consider remote-only applicants.<p>Apply (we&#x27;d love to see work you&#x27;ve designed or built): <a href=\"https:&#x2F;&#x2F;clearwatt.co.uk&#x2F;careers&#x2F;3?utm_source=hackernews&amp;utm_medium=jobboard\" rel=\"nofollow\">https:&#x2F;&#x2F;clearwatt.co.uk&#x2F;careers&#x2F;3?utm_source=hackernews&amp;utm_...</a>",
+   "time": 1796142678,
+   "type": "comment"
+  },
+  "50733378": {
+   "by": "dang",
+   "id": 50733378,
+   "kids": [
+    50734507,
+    50736544,
+    50775245
+   ],
+   "parent": 50716606,
+   "text": "Hi all: sorry this didn&#x27;t hit the frontpage on the usual day (yesterday). Looking into fixing that for the future. In the meantime we can have it on the frontpage today.",
+   "time": 1796236270,
+   "type": "comment"
+  },
+  "50903989": {
+   "deleted": true,
+   "id": 50903989,
+   "parent": 50716606,
+   "time": 1797337966,
+   "type": "comment"
+  }
+ },
+ "wantsToBeHired": {
+  "by": "whoishiring",
+  "descendants": 922,
+  "id": 50716605,
+  "kids": [
+   50737780,
+   50749372,
+   50752284
+  ],
+  "score": 126,
+  "text": "Share your information if you are looking for work. Please use this format:<p><pre><code>  Location:\n  Remote:\n  Willing to relocate:\n  Technologies:\n  Résumé&#x2F;CV:\n  Email:\n</code></pre>\nPlease only post if you are personally looking for work. Agencies, recruiters, job boards,\nand so on, are off topic here.<p>Readers: please only email these addresses to discuss work opportunities.<p>Searchers: try <a href=\"https:&#x2F;&#x2F;www.wantstobehired.com\" rel=\"nofollow\">https:&#x2F;&#x2F;www.wantstobehired.com</a>.",
+  "time": 1796140900,
+  "title": "Ask HN: Who wants to be hired? (December 2026)",
+  "type": "story"
+ }
+}
