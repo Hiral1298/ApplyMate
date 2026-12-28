@@ -16,7 +16,17 @@ the end of every session.
   settings: the repo has no `user.*` settings of its own and uses the
   global ones. **Never use my work email (`@agileoccmed.com`) for commits
   in this repo**: `.git/hooks/pre-commit` refuses commits with no email or
-  a work email. Never change the global git config (my work account).
+  a work email. `.git/hooks/pre-push` (29 Dec) refuses any push not to
+  `https://Hiral1298@github.com/Hiral1298/...` (or ssh to Hiral1298) and any
+  commit with a work email; Keychain holds an office GitHub login, so a
+  plain `https://github.com/...` address is refused too. First commit
+  `ac2b2e2` (29 Dec) as Hiral Patel <hiralpatel8123@gmail.com>, made with
+  `git -c` (no local `user.*` settings).
+  On 29 Dec, at my request: global and repo `user.*` set to Hiral Patel
+  <hiralpatel8123@gmail.com>; the work global settings are saved in
+  `~/.gitconfig.work-backup-20261229` and go back later (`cp -p
+  ~/.gitconfig.work-backup-20261229 ~/.gitconfig`; the repo keeps its own
+  personal settings). Change the global config only when I ask. Never change the global git config (my work account).
   Never store a password or token in git config, files or logs. Commit
   only when I ask. **Never push and never add a remote**: the git account
   on this Mac is my office one, and I push to my personal GitHub myself
