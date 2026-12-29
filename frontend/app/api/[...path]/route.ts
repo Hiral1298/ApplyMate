@@ -27,6 +27,10 @@ function forward(request: Request): Promise<Response> {
   const host = request.headers.get('host');
   if (host) headers['x-forwarded-host'] = host;
   headers['x-forwarded-proto'] = incoming.protocol.replace(':', '');
+  // Ask for plain bytes (I-055). With the browser's Accept-Encoding, Vercel
+  // sends the backend's answer as brotli; Next then compresses it again under
+  // one label and the browser cannot read it. Next compresses once for the browser.
+  headers['accept-encoding'] = 'identity';
 
   const send = target.protocol === 'https:' ? httpsRequest : httpRequest;
   return new Promise((resolve) => {

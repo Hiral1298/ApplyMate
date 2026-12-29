@@ -1,6 +1,7 @@
 // Test double for the ApplyMate backend, used only by Playwright.
 // Tests change its behaviour with POST /__mock/state and read calls with GET /__mock/requests.
 import { createServer } from 'node:http';
+import { brotliCompressSync, gzipSync } from 'node:zlib';
 
 const PORT = Number(process.env.MOCK_API_PORT ?? 3105);
 const now = () => new Date().toISOString();
@@ -48,7 +49,7 @@ const profileOptions = {
 
 let state;
 function reset() {
-  state = { jobs: baseJobs(), todayEmpty: false, jobsStatus: 200, ollama: 'ready', running: false, scoreDelayMs: 0, scoreMode: 'ok', resume: { id: 'r1', fileName: 'resume.pdf', text: 'Node.js NestJS PostgreSQL', updatedAt: now() }, uploadMode: 'ok', extractMode: 'ai', savedJobs: [], applications: [], videoQa: [], videoQaMode: 'ok', refreshDelayMs: 0, jobsDelayMs: 0, auth: { mode: 'google', configured: true, authenticated: true, email: 'owner@example.com', onboarded: true }, profile: { roles: ['node-backend'], seniority: 'senior', workModes: ['india', 'visa', 'uae'], country: 'IN' }, accountDeleted: false };
+  state = { jobs: baseJobs(), todayEmpty: false, jobsStatus: 200, ollama: 'ready', running: false, scoreDelayMs: 0, scoreMode: 'ok', resume: { id: 'r1', fileName: 'resume.pdf', text: 'Node.js NestJS PostgreSQL', updatedAt: now() }, uploadMode: 'ok', extractMode: 'ai', savedJobs: [], applications: [], videoQa: [], videoQaMode: 'ok', refreshDelayMs: 0, jobsDelayMs: 0, compressLikeVercel: false, auth: { mode: 'google', configured: true, authenticated: true, email: 'owner@example.com', onboarded: true }, profile: { roles: ['node-backend'], seniority: 'senior', workModes: ['india', 'visa', 'uae'], country: 'IN' }, accountDeleted: false };
   requests.length = 0;
 }
 const requests = [];
@@ -56,8 +57,16 @@ reset();
 
 const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET,POST,PUT,PATCH,DELETE,OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type' };
 function send(res, status, body) {
+  const json = JSON.stringify(body);
+  // Like Vercel in front of the real backend (I-055): compress when the caller accepts it.
+  const accepts = String(res.acceptEncoding ?? '');
+  if (state?.compressLikeVercel && /\b(br|gzip)\b/.test(accepts)) {
+    const br = /\bbr\b/.test(accepts);
+    res.writeHead(status, { 'Content-Type': 'application/json', 'Content-Encoding': br ? 'br' : 'gzip', ...cors });
+    return res.end(br ? brotliCompressSync(json) : gzipSync(json));
+  }
   res.writeHead(status, { 'Content-Type': 'application/json', ...cors });
-  res.end(JSON.stringify(body));
+  res.end(json);
 }
 async function readBody(req) {
   const chunks = [];
@@ -67,6 +76,7 @@ async function readBody(req) {
 
 createServer(async (req, res) => {
   const url = new URL(req.url ?? '/', `http://localhost:${PORT}`);
+  res.acceptEncoding = url.pathname.startsWith('/__mock') ? '' : req.headers['accept-encoding'];
   if (req.method === 'OPTIONS') { res.writeHead(204, cors); return res.end(); }
   const body = await readBody(req);
   if (!url.pathname.startsWith('/__mock')) requests.push({ method: req.method, path: url.pathname, query: Object.fromEntries(url.searchParams), size: body.length, contentType: req.headers['content-type'] ?? '' });

@@ -201,6 +201,10 @@ or made to fail with `mockState(request, {...})`, for example
   a computed name (pdfjs-dist → `@napi-rs/canvas`) works locally and is
   missing in the Function: list it in `includeFiles` in `backend/vercel.json`
   (I-054). Check with `@vercel/nft` or by hiding the package locally.
+- **A proxy must not pass the browser's Accept-Encoding on.** The
+  answer comes back compressed, gets compressed again, and the browser
+  cannot read it ("Unexpected token … is not valid JSON"). Ask upstream for
+  `identity` (I-055). Test with a backend that compresses every answer.
 
 ## Case study: *Finding jobs…* never ends (28 Dec 2026)
 

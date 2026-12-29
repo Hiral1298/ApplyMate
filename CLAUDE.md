@@ -409,10 +409,11 @@ Done:
   are in the git-ignored root `.env.local`; the app still uses
   `backend/.env` (local Docker). Later: 17 migrations run on Neon (empty
   start). First Vercel deploy: frontend `apply-mate-xi.vercel.app`, backend
-  `apply-mate-fjfk.vercel.app` (500 until the I-054 fix is deployed:
-  `@napi-rs/canvas` added to `includeFiles`). Settings for both projects in
+  `apply-mate-fjfk.vercel.app`, both from `Hiral1298/ApplyMate` and working
+  (I-054 fixed: `@napi-rs/canvas` added to `includeFiles`; checked live). Settings for both projects in
   the git-ignored root `.env.vercel-backend` / `.env.vercel-frontend`.
-  Backend 381 unit tests
+  Fixed I-055 (Profile showed a JSON error on Vercel: the /api forwarder
+  passed Accept-Encoding on). Backend 381 unit tests, Playwright 99
 - Earlier backups: `...-before-phase1-20261224-201604`,
   `...-before-phase3-live-save-20261224-203402`,
   `...-before-phase4-20261224-203541`,

@@ -55,7 +55,8 @@ change is listed), **Open**.
 | I-038 | 28 Dec | Tests | Arbeitnow test failed as days passed | Fixed |
 | I-039 | 28 Dec | UI | Icons were text symbols; logo was plain "AM" text | Fixed |
 | I-040 | 28 Dec | Build | A stray `}` in CSS broke every page for a few minutes | Fixed |
-| I-054 | 29 Dec | Deploy | Vercel backend 500: Neon had no tables; @napi-rs/canvas not bundled | Fixed (live check after deploy) |
+| I-054 | 29 Dec | Deploy | Vercel backend 500: Neon had no tables; @napi-rs/canvas not bundled | Fixed |
+| I-055 | 29 Dec | Deploy | Vercel: compressed backend answers unreadable through /api (JSON error on Profile) | Fixed |
 | I-031 | 24 Dec | Matching | Match lists skills not in the resume | Open |
 | I-032 | 24 Dec | Matching | Junior and fresher roles ranked in | Open |
 
@@ -581,4 +582,28 @@ change is listed), **Open**.
 - **Fix:** `backend/vercel.json` `includeFiles` now also takes
   `node_modules/@napi-rs/**` (canvas and its per-platform binary). Test
   `src/vercel-config.spec.ts` failed before, passes after; backend 381
-  unit tests pass. Live check waits for the next deploy (push to `main`).
+  unit tests pass. Live after deploying `862a7d0`: backend `/health` 200
+  `{"status":"ok","database":"connected"}`, frontend `/api/health` 200,
+  Google sign-in redirects with the right callback address.
+- **Also seen:** the Vercel projects were linked to another repo
+  (`apply_mate`). After reconnecting them to `Hiral1298/ApplyMate`,
+  **Redeploy** still built the old repo commit; a new production
+  deployment from `ApplyMate` `main` was needed.
+
+### I-055 · Vercel: profile page "Unexpected non-whitespace character after JSON"
+- **Seen (29 Dec 2026):** after the first sign-in on Vercel, `/profile`
+  showed "Unexpected non-whitespace character after JSON at position 1".
+  The backend log said `GET /profile 200`.
+- **Cause:** the `/api` forwarder (`frontend/app/api/[...path]/route.ts`)
+  passed the browser's `Accept-Encoding` to the backend. Vercel then sent
+  larger backend answers as brotli; the forwarder copied them on, and Next
+  compressed the body again under one `Content-Encoding` label. The
+  browser removed one layer and got unreadable bytes. Small answers (under
+  about 1 KB, such as `/auth/me`) came uncompressed, so they worked.
+- **Proof:** reproduced locally with a fake backend that compresses like
+  Vercel: the response came back `Content-Encoding: gzip` around brotli
+  bytes. New `e2e/compressed-backend.spec.ts` (mock flag
+  `compressLikeVercel`) showed the same JSON error alert before the fix.
+- **Fix:** the forwarder asks the backend for `accept-encoding: identity`;
+  Next compresses once for the browser. The test passes; Playwright 99 of
+  99, lint and typecheck clean.
