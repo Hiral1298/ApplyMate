@@ -49,7 +49,7 @@ const profileOptions = {
 
 let state;
 function reset() {
-  state = { jobs: baseJobs(), todayEmpty: false, jobsStatus: 200, ollama: 'ready', running: false, scoreDelayMs: 0, scoreMode: 'ok', resume: { id: 'r1', fileName: 'resume.pdf', text: 'Node.js NestJS PostgreSQL', updatedAt: now() }, uploadMode: 'ok', extractMode: 'ai', savedJobs: [], applications: [], videoQa: [], videoQaMode: 'ok', refreshDelayMs: 0, jobsDelayMs: 0, compressLikeVercel: false, auth: { mode: 'google', configured: true, authenticated: true, email: 'owner@example.com', onboarded: true }, profile: { roles: ['node-backend'], seniority: 'senior', workModes: ['india', 'visa', 'uae'], country: 'IN' }, accountDeleted: false };
+  state = { jobs: baseJobs(), todayEmpty: false, jobsStatus: 200, ollama: 'ready', running: false, scoreDelayMs: 0, scoreMode: 'ok', resume: { id: 'r1', fileName: 'resume.pdf', text: 'Node.js NestJS PostgreSQL', updatedAt: now() }, uploadMode: 'ok', extractMode: 'ai', savedJobs: [], applications: [], videoQa: [], videoQaMode: 'ok', refreshDelayMs: 0, jobsDelayMs: 0, compressLikeVercel: false, compressAlways: false, auth: { mode: 'google', configured: true, authenticated: true, email: 'owner@example.com', onboarded: true }, profile: { roles: ['node-backend'], seniority: 'senior', workModes: ['india', 'visa', 'uae'], country: 'IN' }, accountDeleted: false };
   requests.length = 0;
 }
 const requests = [];
@@ -60,8 +60,9 @@ function send(res, status, body) {
   const json = JSON.stringify(body);
   // Like Vercel in front of the real backend (I-055): compress when the caller accepts it.
   const accepts = String(res.acceptEncoding ?? '');
-  if (state?.compressLikeVercel && /\b(br|gzip)\b/.test(accepts)) {
-    const br = /\bbr\b/.test(accepts);
+  // compressAlways: a server that compresses even when asked for identity.
+  if (state?.compressAlways || (state?.compressLikeVercel && /\b(br|gzip)\b/.test(accepts))) {
+    const br = state?.compressAlways || /\bbr\b/.test(accepts);
     res.writeHead(status, { 'Content-Type': 'application/json', 'Content-Encoding': br ? 'br' : 'gzip', ...cors });
     return res.end(br ? brotliCompressSync(json) : gzipSync(json));
   }

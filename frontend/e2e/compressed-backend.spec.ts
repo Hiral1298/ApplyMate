@@ -21,3 +21,15 @@ test('pages still read the backend when it compresses its answers', async ({ pag
   expect(JSON.parse(answer.body)).toMatchObject({ authenticated: true });
   errors.assertNone();
 });
+
+// I-055, second part: Next must not compress /api answers itself (on Vercel
+// its gzip lost the label), and an answer the backend compressed anyway is
+// unpacked, so the browser always gets plain JSON with no stray label.
+test('the /api forwarder sends plain JSON, even from a backend that always compresses', async ({ request }) => {
+  await mockState(request, { compressAlways: true });
+  const response = await request.get('/api/profile', { headers: { 'accept-encoding': 'gzip, deflate, br' } });
+  expect(response.status()).toBe(200);
+  expect(response.headers()['content-encoding']).toBeUndefined();
+  expect(response.headers()['content-length']).toBeUndefined();
+  expect(await response.json()).toMatchObject({ roles: ['node-backend'] });
+});

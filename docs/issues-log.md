@@ -614,5 +614,13 @@ change is listed), **Open**.
   plain JSON with `content-length: 4068`; the forwarder copied that length,
   and on Vercel Next then gzipped the body without labelling it. Next
   running locally recomputes the header, so local tests could not show it.
-  **Fix:** the forwarder no longer copies `content-length`. Checked live
-  with the same 4 KB request after the deploy.
+  **Fix attempt:** the forwarder no longer copies `content-length`.
+- **Still broken after that deploy (real cause):** the live 4 KB answer
+  (cache MISS) was still gzip with no label, and its bytes
+  (`1f8b 0800 … 0000 00ff ff`) are a streaming gzip: Next's own
+  compression (`compress` is on by default). On Vercel, which compresses
+  again at its edge, the label was lost. **Fix:** `compress: false` in
+  `frontend/next.config.ts` (Vercel and Caddy compress once, labelled), and
+  the forwarder unpacks any answer that still arrives compressed. New test
+  "the /api forwarder sends plain JSON" failed before (`content-encoding`
+  "gzip") and passes after; Playwright 100 of 100.
