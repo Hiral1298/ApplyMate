@@ -607,3 +607,12 @@ change is listed), **Open**.
 - **Fix:** the forwarder asks the backend for `accept-encoding: identity`;
   Next compresses once for the browser. The test passes; Playwright 99 of
   99, lint and typecheck clean.
+- **Still broken after that deploy (second cause):** a 4 KB answer
+  (`/api/nope-xxxx…`, a 404 that repeats the path, so no sign-in needed)
+  came back as gzip bytes with no `Content-Encoding`, even when the client
+  asked for no compression. Asked for `identity`, the backend correctly sent
+  plain JSON with `content-length: 4068`; the forwarder copied that length,
+  and on Vercel Next then gzipped the body without labelling it. Next
+  running locally recomputes the header, so local tests could not show it.
+  **Fix:** the forwarder no longer copies `content-length`. Checked live
+  with the same 4 KB request after the deploy.

@@ -204,7 +204,9 @@ or made to fail with `mockState(request, {...})`, for example
 - **A proxy must not pass the browser's Accept-Encoding on.** The
   answer comes back compressed, gets compressed again, and the browser
   cannot read it ("Unexpected token … is not valid JSON"). Ask upstream for
-  `identity` (I-055). Test with a backend that compresses every answer.
+  `identity`, and do not copy upstream `content-length` either: on Vercel
+  Next compresses but keeps that length and drops the label (I-055). Test
+  live with a big public answer, e.g. a 404 for a 4,000-character path.
 
 ## Case study: *Finding jobs…* never ends (28 Dec 2026)
 

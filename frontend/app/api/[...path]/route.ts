@@ -37,7 +37,10 @@ function forward(request: Request): Promise<Response> {
     const upstream = send(target, { method: request.method, headers }, (res: IncomingMessage) => {
       const out = new Headers();
       for (const [key, value] of Object.entries(res.headers)) {
-        if (value === undefined || HOP_BY_HOP.has(key)) continue;
+        // content-length is dropped too (I-055): on Vercel, Next compresses the
+        // body but kept the backend's length and lost the gzip label, so the
+        // browser read gzip bytes as JSON. Next sets the framing itself.
+        if (value === undefined || HOP_BY_HOP.has(key) || key === 'content-length') continue;
         for (const item of Array.isArray(value) ? value : [value]) out.append(key, item);
       }
       const status = res.statusCode ?? 502;
