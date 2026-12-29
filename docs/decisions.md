@@ -649,6 +649,24 @@ reasons.
 - **Still needed:** the Google client (`docs/google-login-setup.md`); until
   then this Mac stays on `AUTH_MODE=off`.
 
+### D-048 · Repo linked to the Neon project with the Neon CLI
+- **Why:** the owner asked (29 Dec 2026) to set up Neon by Neon's
+  get-started prompt and link the repo to their project
+  `green-resonance-48962689` ("ApplyMate", org
+  `org-nameless-base-05847400`, branch `production`).
+- **Done:** `neon` CLI 9.25.2 installed globally, signed in with the
+  owner's browser, then `neon init -y --agent claude-code --org-id ...
+  --project-id ...` in the repo root. It added `.neon` (ids only,
+  git-ignored, also added to `.gitignore`), `neon.ts`, a root
+  `package.json` with `@neon/config` and `@neon/env`, and `.env.local`
+  (Neon `DATABASE_URL` and `DATABASE_URL_UNPOOLED`, ignored by `.env.*`).
+  It also installed the Neon plugin for Claude Code (user scope).
+- **Local unchanged:** the app reads `backend/.env`, not the root
+  `.env.local`, so this Mac still uses the Docker database (hash of
+  `backend/.env` the same before and after).
+- **Not done:** migrations on Neon and the restore of local data
+  (`docs/deployment-vercel.md` step 2) wait for the owner's go.
+
 ## Proposed (not decided)
 
 ### P-001 · Fuzzy search

@@ -197,6 +197,10 @@ or made to fail with `mockState(request, {...})`, for example
 - **`npm ci` under a running Next dev server poisons its cache.** Pages
   answer 500 "Cannot find module" for a file that exists, even after a
   restart. Stop it, delete `frontend/.next/dev`, start again (I-053).
+- **Vercel copies only the files its tracer can see.** A package loaded by
+  a computed name (pdfjs-dist → `@napi-rs/canvas`) works locally and is
+  missing in the Function: list it in `includeFiles` in `backend/vercel.json`
+  (I-054). Check with `@vercel/nft` or by hiding the package locally.
 
 ## Case study: *Finding jobs…* never ends (28 Dec 2026)
 

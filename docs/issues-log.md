@@ -55,6 +55,7 @@ change is listed), **Open**.
 | I-038 | 28 Dec | Tests | Arbeitnow test failed as days passed | Fixed |
 | I-039 | 28 Dec | UI | Icons were text symbols; logo was plain "AM" text | Fixed |
 | I-040 | 28 Dec | Build | A stray `}` in CSS broke every page for a few minutes | Fixed |
+| I-054 | 29 Dec | Deploy | Vercel backend 500: Neon had no tables; @napi-rs/canvas not bundled | Fixed (live check after deploy) |
 | I-031 | 24 Dec | Matching | Match lists skills not in the resume | Open |
 | I-032 | 24 Dec | Matching | Junior and fresher roles ranked in | Open |
 
@@ -561,3 +562,23 @@ change is listed), **Open**.
   started it again: all pages 200. The script now refuses to run while
   something listens on ports 3001 or 3004 (checked: "Stopped: something is
   running on port 3001"), and the guide lists the clean-up step.
+
+### I-054 · Vercel backend: every request 500 FUNCTION_INVOCATION_FAILED
+- **Seen (29 Dec 2026, first Vercel deploy):** `apply-mate-fjfk.vercel.app`
+  answered 500 on `/` and `/health`.
+- **Cause 1:** the new Neon database had no tables; startup failed with
+  "The table `public.users` does not exist". Fixed by running the 17
+  migrations on Neon (`prisma migrate deploy` with the direct string; empty
+  start). Proved by running `api/index.mjs` locally with `VERCEL=1`,
+  production and the Vercel settings: 500 before, `/health 200` after.
+- **Cause 2 (Vercel runtime log):** `Cannot find module '@napi-rs/canvas'`,
+  then `ReferenceError: DOMMatrix is not defined` from
+  `pdfjs-dist/legacy/build/pdf.mjs`, process exit 1. `pdf-parse` loads
+  `pdfjs-dist`, which loads `@napi-rs/canvas` by a computed name, so
+  Vercel's file tracer left it out (`@vercel/nft` trace: pdfjs-dist 1 file,
+  @napi-rs 0). Reproduced locally by hiding `node_modules/@napi-rs`: same
+  error. 
+- **Fix:** `backend/vercel.json` `includeFiles` now also takes
+  `node_modules/@napi-rs/**` (canvas and its per-platform binary). Test
+  `src/vercel-config.spec.ts` failed before, passes after; backend 381
+  unit tests pass. Live check waits for the next deploy (push to `main`).

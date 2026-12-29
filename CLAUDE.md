@@ -26,7 +26,9 @@ the end of every session.
   <hiralpatel8123@gmail.com>; the work global settings are saved in
   `~/.gitconfig.work-backup-20261229` and go back later (`cp -p
   ~/.gitconfig.work-backup-20261229 ~/.gitconfig`; the repo keeps its own
-  personal settings). Change the global config only when I ask. Never change the global git config (my work account).
+  personal settings). Change the global config only when I ask.
+  Later on 29 Dec the work global settings were restored (exact copy); the
+  repo keeps Hiral Patel <hiralpatel8123@gmail.com> locally. Never change the global git config (my work account).
   Never store a password or token in git config, files or logs. Commit
   only when I ask. **Never push and never add a remote**: the git account
   on this Mac is my office one, and I push to my personal GitHub myself
@@ -402,6 +404,15 @@ Done:
   `AUTH_MODE=google` this Mac has the login page, my account, Sign out and
   all existing data. Profile shows "owns this computer's data" instead of
   Delete. Backend 379 unit + 66 e2e, Playwright 98
+- 29 Dec: repo linked to Neon project `green-resonance-48962689`
+  (branch `production`) with `neon init` (D-048). Neon connection strings
+  are in the git-ignored root `.env.local`; the app still uses
+  `backend/.env` (local Docker). Later: 17 migrations run on Neon (empty
+  start). First Vercel deploy: frontend `apply-mate-xi.vercel.app`, backend
+  `apply-mate-fjfk.vercel.app` (500 until the I-054 fix is deployed:
+  `@napi-rs/canvas` added to `includeFiles`). Settings for both projects in
+  the git-ignored root `.env.vercel-backend` / `.env.vercel-frontend`.
+  Backend 381 unit tests
 - Earlier backups: `...-before-phase1-20261224-201604`,
   `...-before-phase3-live-save-20261224-203402`,
   `...-before-phase4-20261224-203541`,

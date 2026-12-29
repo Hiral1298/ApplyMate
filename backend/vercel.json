@@ -5,7 +5,7 @@
   "buildCommand": "npx prisma generate && npm run build",
   "outputDirectory": "vercel-static",
   "functions": {
-    "api/index.mjs": { "maxDuration": 300, "includeFiles": "{dist,prisma}/**" }
+    "api/index.mjs": { "maxDuration": 300, "includeFiles": "{dist,prisma,node_modules/@napi-rs}/**" }
   },
   "rewrites": [
     {
