@@ -57,6 +57,7 @@ change is listed), **Open**.
 | I-040 | 28 Dec | Build | A stray `}` in CSS broke every page for a few minutes | Fixed |
 | I-054 | 29 Dec | Deploy | Vercel backend 500: Neon had no tables; @napi-rs/canvas not bundled | Fixed |
 | I-055 | 29 Dec | Deploy | Vercel: compressed backend answers unreadable through /api (JSON error on Profile) | Fixed |
+| I-057 | 30 Dec | UI | Phones and tablets: long text ran out of boxes; grids left one card alone | Fixed |
 | I-056 | 30 Dec | Build | After deleting a page, `next build` failed on an old `.next/types` | Fixed |
 | I-031 | 24 Dec | Matching | Match lists skills not in the resume | Open |
 | I-032 | 24 Dec | Matching | Junior and fresher roles ranked in | Open |
@@ -635,3 +636,37 @@ change is listed), **Open**.
   `.next/dev`), so it still listed the deleted page. Any build reads it.
 - **Fix:** deleted `frontend/.next/types` only (generated; the running dev
   server uses `.next/dev`). Typecheck clean, Playwright 93 of 93.
+
+### I-057 · Phones and tablets: long text ran out of its box, grids split into odd parts
+- **Seen:** 30 Dec 2026, by the owner on a phone: the resume file name ran
+  out of its space, and pages looked split into separate parts.
+- **Reproduced:** new `e2e/mobile-layout.spec.ts` loads every screen at 320,
+  360, 390, 768, 1024 and 1280 px, light and dark, with long file names,
+  titles, company names and emails, and lists every element that sticks
+  out of its parent or the screen, and every fixed grid that leaves one item
+  alone on its last row. Before the fix it found:
+  - Resume, while uploading: "Reading <file name>…" was 779 px wide in a
+    254 px box (`.upload-message` is a flex row and the name had no break
+    point).
+  - Profile: a long email pushed the delete-account field out of its card.
+  - Job list at 320 px: Refresh ran off the screen beside the title.
+  - Phone tab bar: still 6 columns for 5 pages (since D-049), 56 px empty.
+  - Applications at tablet widths: counters in rows of 5 and 1.
+  - Profile: Experience and Where you can work in rows of 2 and 1.
+  - Job page under 1100 px: side cards in rows of 2 and 1, with a hole.
+  - Sidebar when signed in: "Dark mode" broke over two lines.
+- **Cause:** boxes holding user text could not shrink below the longest word
+  (no `overflow-wrap: anywhere`, grid and flex children with
+  `min-width: auto`), and `auto-fit`/`auto-fill` grids for a fixed number of
+  items.
+- **Fix:** one section in `app/design-system.css` ("Small screens and long
+  text"): wrapping for notices, hints, file names and emails, `min-width: 0`
+  for cards and fields; counters 6 or 3 columns; choice groups by container
+  width (3 options: 1 or 3 columns, others 1 or 2); job page side cards one
+  column under 1100 px; tab bar one column per page; on phones the title
+  and Refresh stacked and the toolbar in rows; theme button on its own row
+  in the signed-in sidebar; page labels in capitals (Profile's said
+  "Account", Resume's said "PROFILE", now "FOR MATCHING"). Landing
+  screenshots made again.
+- **Proof:** the spec failed before (list above, real output) and passes
+  after, 12 of 12; Playwright 105 of 105, lint and typecheck clean.

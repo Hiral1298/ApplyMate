@@ -114,6 +114,11 @@ or made to fail with `mockState(request, {...})`, for example
 
 ## Known traps
 
+- **A long word in a flex row or grid cell pushes its box wider** (I-057).
+  `overflow-wrap: break-word` is not enough there: the item keeps its
+  `min-width: auto`. Use `overflow-wrap: anywhere` and `min-width: 0`, and
+  check with `e2e/mobile-layout.spec.ts` (long names), not only with short
+  sample data.
 - **After deleting a page, the build fails in `.next/types`** (I-056).
   `tsconfig.json` includes `.next/types`, an old build's generated types,
   which still name the deleted page. Delete `frontend/.next/types` (not

@@ -424,6 +424,13 @@ Done:
   Migration also run on Neon (0 rows in its `video_qa`; Neon backup branch
   `backup-before-remove-video-qa-20261230`).
   Backend 355 unit + 58 e2e, Playwright 93, lint and typecheck clean
+- 30 Dec: phone and tablet layout fixes (I-057): long file names, emails
+  and links wrap inside their boxes (resume upload message, profile), no
+  grid leaves one card alone (Applications counters, Profile choices, job
+  page cards), Refresh no longer runs off a 320 px screen, the phone tab bar
+  fills its width (5 pages), "Dark mode" no longer wraps. New
+  `e2e/mobile-layout.spec.ts` (320 to 1280 px, light and dark, long text).
+  Playwright 105
 - Earlier backups: `...-before-phase1-20261224-201604`,
   `...-before-phase3-live-save-20261224-203402`,
   `...-before-phase4-20261224-203541`,

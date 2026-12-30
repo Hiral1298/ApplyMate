@@ -363,3 +363,49 @@ input[type='date'].input::-webkit-calendar-picker-indicator:hover { opacity: 1; 
 .choice-hint { color: var(--text-muted); font-size: var(--text-sm); line-height: 1.4; }
 .danger-zone { border-color: color-mix(in srgb, var(--bad-fg) 35%, var(--border)); }
 .account-signout.active { background: var(--primary-bg); color: var(--primary-fg); border-color: var(--primary-bg); }
+
+/* ---------- Small screens and long text (I-057) ---------- */
+/* A long file name, email or link wraps inside its box instead of running out of it. */
+body { overflow-wrap: break-word; }
+.notice, .upload-message, .field-hint, .card-sub, .file-name, .choice-hint, .app-meta, .detail-meta, .account-email { overflow-wrap: anywhere; }
+.card, .field, .stack, .detail-card, .choice-set, .layout-split > *, .detail-grid > * { min-width: 0; }
+.field .input { max-width: 100%; }
+/* Page labels above titles are capitals on every page. */
+.eyebrow { text-transform: uppercase; }
+
+/* Grids never leave one card alone on its last row. */
+.stat-row { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .stat-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.choice-set { container-type: inline-size; }
+.choice-grid { grid-template-columns: minmax(0, 1fr); }
+@container (min-width: 460px) { .choice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (min-width: 460px) { .choice-grid.three { grid-template-columns: minmax(0, 1fr); } }
+@container (min-width: 600px) { .choice-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Job page below 1100 px: one column (Apply and AI match first), no half-empty rows. */
+@media (max-width: 1100px) { .detail-side { grid-template-columns: minmax(0, 1fr); } }
+
+/* Sidebar foot when signed in: theme on its own row, then Profile and Sign out, so "Dark mode" never wraps. */
+@media (min-width: 901px) {
+  .sidebar-actions:has(> :nth-child(3)) { flex-wrap: wrap; }
+  .sidebar-actions:has(> :nth-child(3)) .theme-toggle { flex: 1 1 100%; }
+  .sidebar-actions:has(> :nth-child(3)) .account-signout { flex: 1 1 0; }
+}
+.theme-toggle span { white-space: nowrap; }
+
+/* Phones */
+@media (max-width: 620px) {
+  /* One tab per page, however many pages there are. */
+  .sidebar nav { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  /* Job list header: title on its own, Refresh below it (it ran off a 320 px screen). */
+  .topbar { flex-direction: column; gap: var(--space-3); }
+  .topbar > div { min-width: 0; }
+  .topbar h1 { font-size: clamp(34px, 11vw, 42px); }
+  /* Sort and Score on their own rows, the two switches side by side. */
+  .ai-toolbar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
+  .ai-toolbar > label:first-child, .ai-toolbar .score-button, .ai-toolbar .ai-status { grid-column: 1 / -1; }
+  .ai-toolbar .score-button { width: 100%; }
+}
+@media (max-width: 380px) {
+  /* Very narrow phones: one switch per row, so "Show non-English" never breaks. */
+  .ai-toolbar { grid-template-columns: minmax(0, 1fr); }
+}

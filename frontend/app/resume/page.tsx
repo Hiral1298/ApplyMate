@@ -93,7 +93,7 @@ export default function ResumePage() {
   return (
     <AppShell active="resume">
       <PageHeader
-        eyebrow="PROFILE"
+        eyebrow="For matching"
         title="Your resume"
         lede="ApplyMate scores every job against this text with local AI. Upload a PDF or DOCX, then fix anything the reader got wrong and save."
       />

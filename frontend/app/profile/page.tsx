@@ -32,7 +32,7 @@ function Choices({ legend, hint, name, type, options, selected, onChange }: {
     <fieldset className="choice-set">
       <legend className="field-label">{legend}</legend>
       <p className="field-hint">{hint}</p>
-      <div className="choice-grid">
+      <div className={`choice-grid${options.length === 3 ? ' three' : ''}`}>
         {options.map((option) => {
           const checked = selected.includes(option.value);
           return (

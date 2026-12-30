@@ -222,6 +222,8 @@ Based on the GOV.UK Design System guidance:
 | Use 44 px targets and a visible focus ring | Remove `outline` |
 | Mark AI output as AI | Present AI text as fact |
 | Use a heading and a lede on every page | Put two h1 elements on one page |
+| Let long text wrap (`overflow-wrap: anywhere` on notices, hints, file names) and give grid and flex children `min-width: 0` | Put user text (file names, emails, links) in a box that cannot shrink below the longest word (I-057) |
+| Pick column counts that divide the items (6 counters: 6 or 3 columns; 3 choices: 3 or 1) | Use `auto-fit`/`auto-fill` for a fixed set of items: it leaves one card alone on the last row (I-057) |
 
 ## 10. Checklist for a new or changed screen
 
@@ -230,6 +232,10 @@ Based on the GOV.UK Design System guidance:
 - [ ] Wide column holds the main task; the side column holds actions and help
 - [ ] Loading, empty, error and done states (section 6)
 - [ ] Light, dark and 390 px phone checked, with screenshots in the report
+- [ ] `e2e/mobile-layout.spec.ts` passes: 320, 360, 390, 768, 1024 and
+      1280 px, light and dark, with long file names, titles and emails.
+      Add the new page to its `SCREENS`. For a visual check run it with
+      `MOBILE_SHOTS=<folder>` and look at every screenshot
 - [ ] No sideways scroll on a phone; every page reachable from the tab row
 - [ ] Contrast checked for any new colour, with:
 

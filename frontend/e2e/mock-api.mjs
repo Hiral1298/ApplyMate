@@ -71,6 +71,12 @@ createServer(async (req, res) => {
   if (url.pathname === '/__mock/reset') { reset(); return send(res, 200, { ok: true }); }
   if (url.pathname === '/__mock/state') { Object.assign(state, JSON.parse(body.toString() || '{}')); return send(res, 200, state); }
   if (url.pathname === '/__mock/requests') return send(res, 200, requests);
+  // Long text on every job (mobile-layout.spec.ts).
+  if (url.pathname === '/__mock/long-jobs') {
+    const { title, company } = JSON.parse(body.toString() || '{}');
+    for (const job of state.jobs) Object.assign(job, { title: `${job.title}: ${title}`, company });
+    return send(res, 200, { ok: true });
+  }
 
   // Sign-in, like backend/src/auth: /auth/* always answers; everything else is 401 when signed out.
   if (req.method === 'GET' && url.pathname === '/auth/me') return send(res, 200, state.auth.mode === 'off' ? { ...state.auth, authenticated: true, email: null } : { ...state.auth, email: state.auth.authenticated ? state.auth.email : null });
@@ -172,6 +178,7 @@ createServer(async (req, res) => {
     return send(res, 201, { sources: { himalayas: { new: 3, updated: 5, failed: 0 }, greenhouse: { new: 0, updated: 1, failed: 1, errors: ['Missing Co: HTTP 404'] } } });
   }
   if (req.method === 'GET' && url.pathname === '/resume') return state.resume ? send(res, 200, state.resume) : send(res, 200, null);
+  if (req.method === 'POST' && url.pathname.startsWith('/resume') && state.uploadDelayMs) await new Promise((resolve) => setTimeout(resolve, state.uploadDelayMs));
   if (req.method === 'POST' && url.pathname === '/resume') {
     if (state.uploadMode === 'too_big') return send(res, 413, { message: 'File too large' });
     if (state.uploadMode === 'bad') return send(res, 400, { message: 'This file is not a valid PDF file' });
