@@ -1,7 +1,11 @@
 import { AiUsageModule } from './ai/ai-usage.service.js';
 import { ProfileModule } from './profile/profile.module.js';
 import { AccountModule } from './users/account.module.js';
-import { type MiddlewareConsumer, Module, type NestModule } from '@nestjs/common';
+import {
+  type MiddlewareConsumer,
+  Module,
+  type NestModule,
+} from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { AiModule } from './ai/ai.module.js';
 import { AppController } from './app.controller.js';
