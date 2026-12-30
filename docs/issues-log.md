@@ -58,6 +58,7 @@ change is listed), **Open**.
 | I-054 | 29 Dec | Deploy | Vercel backend 500: Neon had no tables; @napi-rs/canvas not bundled | Fixed |
 | I-055 | 29 Dec | Deploy | Vercel: compressed backend answers unreadable through /api (JSON error on Profile) | Fixed |
 | I-057 | 30 Dec | UI | Phones and tablets: long text ran out of boxes; grids left one card alone | Fixed |
+| I-058 | 30 Dec | UI | Applications card overflowed at 901-940 px (sidebar shown, little room) | Fixed |
 | I-056 | 30 Dec | Build | After deleting a page, `next build` failed on an old `.next/types` | Fixed |
 | I-031 | 24 Dec | Matching | Match lists skills not in the resume | Open |
 | I-032 | 24 Dec | Matching | Junior and fresher roles ranked in | Open |
@@ -670,3 +671,21 @@ change is listed), **Open**.
   screenshots made again.
 - **Proof:** the spec failed before (list above, real output) and passes
   after, 12 of 12; Playwright 105 of 105, lint and typecheck clean.
+
+### I-058 · Applications card overflowed just above the sidebar breakpoint
+- **Seen:** 30 Dec 2026, when asked "is it fully responsive?": the I-057
+  check covered only 6 widths, so the same spec was run at 17 more widths
+  (340 to 2560 px) and 4 phone-landscape sizes (568x320 to 932x430).
+- **Reproduced:** failed at 901 px and 932x430 only, light and dark:
+  "/applications: content wider than box (219 > 206): div.app-main", with
+  the title, company and badges outside their parent.
+- **Cause:** above 900 px the sidebar shows and the Applications card goes
+  back to 3 columns (title, 170 px, 170 px), chosen by the window width. At
+  901-940 px the room left gives the title column 206 px, narrower than the
+  "Follow-up overdue · date" badge (219 px, `nowrap`).
+- **Fix:** the card layout follows the list's own width (container query on
+  `.app-list`: 2 columns under 720 px, 1 under 440 px), `.app-main` gets
+  `min-width: 0`, and a badge in a row may wrap instead of overflowing.
+- **Proof:** all 60 runs at the 30 extra sizes pass; 901x800 and 932x430 are
+  now in `mobile-layout.spec.ts` (16 runs). Playwright 109, lint and
+  typecheck clean.

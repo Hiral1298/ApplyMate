@@ -119,6 +119,10 @@ or made to fail with `mockState(request, {...})`, for example
   `min-width: auto`. Use `overflow-wrap: anywhere` and `min-width: 0`, and
   check with `e2e/mobile-layout.spec.ts` (long names), not only with short
   sample data.
+- **A layout chosen by the window width breaks next to the sidebar**
+  (I-058). Just above 900 px the sidebar takes ~220 px, so the content is
+  narrower than at 900 px. Use a container query on the block's own box, and
+  test the widths just above each breakpoint, not only round ones.
 - **After deleting a page, the build fails in `.next/types`** (I-056).
   `tsconfig.json` includes `.next/types`, an old build's generated types,
   which still name the deleted page. Delete `frontend/.next/types` (not

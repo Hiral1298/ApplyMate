@@ -431,6 +431,10 @@ Done:
   fills its width (5 pages), "Dark mode" no longer wraps. New
   `e2e/mobile-layout.spec.ts` (320 to 1280 px, light and dark, long text).
   Playwright 105
+- 30 Dec: Applications card overflowed at 901-940 px, beside the sidebar
+  (I-058): now sized by its own width (container query). Checked at 30 more
+  sizes (340 to 2560 px, 4 phone-landscape), all pass; 901 and 932x430 added
+  to `mobile-layout.spec.ts`. Playwright 109
 - Earlier backups: `...-before-phase1-20261224-201604`,
   `...-before-phase3-live-save-20261224-203402`,
   `...-before-phase4-20261224-203541`,
