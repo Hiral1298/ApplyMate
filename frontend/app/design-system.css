@@ -409,3 +409,19 @@ body { overflow-wrap: break-word; }
   /* Very narrow phones: one switch per row, so "Show non-English" never breaks. */
   .ai-toolbar { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Applications cards follow the space they really get, not the window
+   (I-058): with the sidebar shown at 901-940 px the title column was only
+   206 px and the follow-up badge stuck out. */
+.app-list { container-type: inline-size; }
+.app-item .app-main { min-width: 0; }
+@container (max-width: 720px) {
+  .app-item { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .app-item .app-main { grid-column: 1 / -1; }
+}
+@container (max-width: 440px) {
+  .app-item { grid-template-columns: minmax(0, 1fr); }
+}
+/* A badge never wider than its row: long text wraps inside the pill. */
+.badge { max-width: 100%; }
+.cluster > .badge { white-space: normal; overflow-wrap: anywhere; }

@@ -96,11 +96,14 @@ const SCREENS = [
   { path: '/privacy', h1: null },
 ];
 
-for (const width of [320, 360, 390, 768, 1024, 1280]) {
+// Widths: phones, tablet, just above the sidebar breakpoint (901), laptops;
+// 932 x 430 is a large phone turned sideways (I-058).
+const SIZES: Array<[number, number]> = [[320, 800], [360, 800], [390, 800], [768, 800], [901, 800], [932, 430], [1024, 800], [1280, 800]];
+for (const [width, height] of SIZES) {
   for (const theme of ['light', 'dark']) {
     test(`at ${width} px (${theme}) nothing spills out of its box`, async ({ page, request }) => {
       await longData(request);
-      await page.setViewportSize({ width, height: 800 });
+      await page.setViewportSize({ width, height });
       if (theme === 'dark') await page.addInitScript(() => localStorage.setItem('applymate-theme', 'dark'));
       const problems: string[] = [];
       const visit = async (path: string, label: string) => {
