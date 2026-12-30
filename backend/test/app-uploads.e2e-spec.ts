@@ -26,22 +26,18 @@ function fakePrisma() {
       create: async ({ data }: { data: Record<string, unknown> }) => { const row = { id: `r${resumes.length + 1}`, ...data, updatedAt: new Date() }; resumes.push(row); return row; },
       update: async ({ where, data }: { where: { id: string }; data: Record<string, unknown> }) => Object.assign(resumes.find((row) => row.id === where.id)!, data),
     },
-    videoQa: { findMany: async () => [] },
   };
 }
 
 describe('Uploads in the full app', () => {
   let app: INestApplication;
   let resumeDir: string;
-  let videoDir: string;
   let prisma: ReturnType<typeof fakePrisma>;
   const saved = { ...process.env };
 
   beforeEach(async () => {
     resumeDir = await mkdtemp(join(tmpdir(), 'applymate-app-resumes-'));
-    videoDir = await mkdtemp(join(tmpdir(), 'applymate-app-videos-'));
     process.env.RESUME_STORAGE_DIR = resumeDir;
-    process.env.VIDEO_STORAGE_DIR = videoDir;
     // Sign-in has its own test (auth.e2e-spec.ts); this one is about uploads.
     process.env.AUTH_MODE = 'off';
     prisma = fakePrisma();
@@ -57,24 +53,21 @@ describe('Uploads in the full app', () => {
     await app.close();
     process.env = { ...saved };
     await rm(resumeDir, { recursive: true, force: true });
-    await rm(videoDir, { recursive: true, force: true });
   });
 
-  it('uploads a PDF resume (not refused by the video upload rules)', async () => {
+  it('uploads a PDF resume', async () => {
     const response = await request(app.getHttpServer())
       .post('/resume')
       .attach('file', 'test/fixtures/resumes/sample-resume.pdf', { contentType: 'application/pdf' });
     expect(response.status, JSON.stringify(response.body)).toBe(201);
     expect(response.body).toMatchObject({ fileName: 'sample-resume.pdf', active: true });
     expect(await readdir(resumeDir)).toHaveLength(1);
-    expect(await readdir(videoDir)).toEqual([]);
   });
 
-  it('still refuses a non-video file on the Video Q&A upload', async () => {
-    const response = await request(app.getHttpServer())
-      .post('/video-qa')
-      .attach('file', 'test/fixtures/resumes/sample-resume.pdf', { contentType: 'application/pdf' })
-      .expect(400);
-    expect(response.body.message).toBe('Upload a screen recording: MP4, MOV, WebM or MKV.');
+  it('has no Video Q&A routes any more (removed, D-049)', async () => {
+    for (const path of ['/video-qa', '/video-qa/browser']) {
+      await request(app.getHttpServer()).get(path).expect(404);
+      await request(app.getHttpServer()).post(path).send({}).expect(404);
+    }
   });
 });

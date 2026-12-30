@@ -57,7 +57,7 @@ docker compose exec postgres pg_dump -Fc -U applymate -d applymate -f /tmp/db.ba
 docker compose cp postgres:/tmp/db.backup ./applymate-$(date +%Y%m%d).backup
 ```
 
-Resumes and recordings are in the `app-data` volume.
+Resumes are in the `app-data` volume.
 
 ## Updating
 

@@ -6,7 +6,7 @@ import { corsOrigins } from './common/cors.js';
 /** The configured app, shared by `node dist/main` (a server) and the Vercel function (D-043). */
 export async function createApp(): Promise<NestExpressApplication> {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
-  // JSON up to 4 MB: a Video Q&A frame from the browser is one JPEG (D-044).
+  // JSON up to 4 MB: resume text read in the browser can be long (D-044).
   // Vercel refuses anything over 4.5 MB before it gets here.
   app.useBodyParser('json', { limit: '4mb' });
   // Behind the Next /api proxy or Caddy: trust X-Forwarded-* only from local

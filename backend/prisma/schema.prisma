@@ -159,52 +159,6 @@ model Application {
   @@map("applications")
 }
 
-enum VideoQaStatus {
-  queued
-  extracting
-  reading
-  answering
-  done
-  failed
-}
-
-/**
- * A screen recording and the questions read from it, each with an AI answer.
- */
-model VideoQa {
-  id            String        @id @default(cuid())
-  /**
-   * Name of the uploaded file, as the user's computer called it.
-   */
-  fileName      String
-  /**
-   * Where the video is kept, under storage/recordings.
-   */
-  storedPath    String
-  sizeBytes     Int
-  durationSec   Float?
-  status        VideoQaStatus @default(queued)
-  /**
-   * Frames read or questions answered so far, out of progressTotal (for the current stage).
-   */
-  progressDone  Int           @default(0)
-  progressTotal Int           @default(0)
-  frameCount    Int           @default(0)
-  error         String?
-  /**
-   * VideoQaItem[]: question, options, answer, explanation, firstSeenSec.
-   */
-  questions     Json          @default("[]")
-  createdAt     DateTime      @default(now()) @db.Timestamptz
-  updatedAt     DateTime      @updatedAt @db.Timestamptz
-  userId        String
-  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@index([createdAt])
-  @@index([userId])
-  @@map("video_qa")
-}
-
 /// A signed-in browser (decision D-032). Only the SHA-256 hash of the cookie
 /// token is stored, so a database copy cannot be used to sign in.
 model Session {
@@ -236,7 +190,6 @@ model User {
   onboardedAt  DateTime?     @map("onboarded_at") @db.Timestamptz
   resumes      Resume[]
   applications Application[]
-  videoQa      VideoQa[]
   sessions     Session[]
   ownedJobs    Job[]         @relation("OwnedJobs")
   aiUsage      AiUsage[]

@@ -667,6 +667,33 @@ reasons.
 - **Not done:** migrations on Neon and the restore of local data
   (`docs/deployment-vercel.md` step 2) wait for the owner's go.
 
+### D-049 · Video Q&A removed (replaces the Video Q&A parts of D-044)
+- **Why:** the owner asked (30 Dec 2026) to remove the feature without
+  breaking any other. It needed a vision model, ffmpeg and large uploads,
+  none of which fit the free online setup well.
+- **Removed:** the `/video-qa` page and sidebar link, browser frame reading
+  (`app/lib/video-frames.ts`), the backend module (`src/video-qa`), the
+  `video_qa` table and `VideoQaStatus` type (migration
+  `20261230000000_remove_video_qa`), the `ffmpeg-static` package,
+  `VISION_MODEL` and `VIDEO_STORAGE_DIR`, and the landing and privacy text
+  about recordings. The landing screenshots were made again (they showed the
+  old sidebar link), and the landing's eighth feature card is now the
+  profile ("Jobs that fit you", D-041) so the grid stays two full rows.
+- **Kept:** the AI client can still send images (`images` option and
+  `LLM_FALLBACK_VISION_MODEL`); it is general code with its own tests, and
+  nothing calls it with images now. Delete my account no longer deletes
+  recordings (there are none). Resume reading in the browser (the rest of
+  D-044) is unchanged, and the 4 MB JSON limit stays for long resume text.
+- **Data:** local backup
+  `backups/applymate-before-remove-video-qa-20261230-190255.backup` (the
+  table had 1 finished recording). The old video file in
+  `storage/recordings/` was left on disk and stays git-ignored. Neon (30 Dec,
+  the owner's yes): its `video_qa` table had 0 rows; backup branch
+  `backup-before-remove-video-qa-20261230` (no compute; the container's
+  `pg_dump` 17 cannot dump Neon's Postgres 18), then `prisma migrate
+  deploy` on the direct URL: 18 migrations, table and type gone, 3 users
+  and 260 jobs before and after.
+
 ## Proposed (not decided)
 
 ### P-001 · Fuzzy search

@@ -75,14 +75,11 @@ the end of every session.
   `backend/prisma.config.ts`), PostgreSQL with pgvector (Docker, port 5433)
 - Frontend: Next.js and Tailwind (port 3001)
 - AI: Ollama locally by default; `LLM_PROVIDER=openai` uses Groq or any
-  OpenAI-compatible API (`docs/groq-setup.md`). `qwen3:8b` for chat (thinking mode off),
-  `nomic-embed-text` for embeddings and `qwen2.5vl:7b` for reading video
-  frames (Video Q&A; change with `VISION_MODEL`). Optional backup server
+  OpenAI-compatible API (`docs/groq-setup.md`). `qwen3:8b` for chat (thinking mode off)
+  and `nomic-embed-text` for embeddings. Optional backup server
   `LLM_FALLBACK_*` (OpenRouter), Cloudflare embeddings
   (`docs/cloudflare-embeddings.md`, then `npm run reembed`), and
   `AI_DAILY_LIMIT` per user (D-042)
-- Video: ffmpeg from the `ffmpeg-static` npm package (no Homebrew on this
-  Mac). Recordings are kept in `storage/recordings/`
 - Tests: Vitest with saved API responses in `backend/test/fixtures/`, plus
   Playwright for the frontend
 
@@ -149,7 +146,7 @@ the end of every session.
 
 ## Status
 
-Last updated: 29 Dec 2026 (rebuild Parts 1–7 done in code, refresh every 15 min on Vercel: users, open sign-up, landing page, profile, privacy, free cloud AI, steps for Vercel, work in the browser, guides and one-command install)
+Last updated: 30 Dec 2026 (Video Q&A removed, D-049; online on Vercel and Neon)
 
 Done:
 - Himalayas and Arbeitnow sources, refresh endpoint, no duplicates
@@ -414,6 +411,19 @@ Done:
   the git-ignored root `.env.vercel-backend` / `.env.vercel-frontend`.
   Fixed I-055 (Profile showed a JSON error on Vercel: the /api forwarder
   passed Accept-Encoding on). Backend 381 unit tests, Playwright 99
+- 30 Dec: **Video Q&A removed** at my request (D-049): page, sidebar link,
+  backend module, `video_qa` table (migration
+  `20261230000000_remove_video_qa`, applied locally), `ffmpeg-static`,
+  `VISION_MODEL`, landing and privacy text. Landing screenshots made again
+  (they showed the old link); the landing's 8th feature card is now the
+  profile ("Jobs that fit you"). Everything else unchanged
+  (local data after: 487 jobs, 1 resume, 7 applications, 53 scores). The
+  old video file stays in `storage/recordings/`. Fixed I-056 (old
+  `.next/types` broke the build). Backup
+  `backups/applymate-before-remove-video-qa-20261230-190255.backup`.
+  Migration also run on Neon (0 rows in its `video_qa`; Neon backup branch
+  `backup-before-remove-video-qa-20261230`).
+  Backend 355 unit + 58 e2e, Playwright 93, lint and typecheck clean
 - Earlier backups: `...-before-phase1-20261224-201604`,
   `...-before-phase3-live-save-20261224-203402`,
   `...-before-phase4-20261224-203541`,
@@ -439,8 +449,8 @@ Pending:
 - Commit email: a personal email is needed before the first commit; I push
   it myself to my personal GitHub
 - P-004 Prisma 8; P-005 remove `@nestjs/mau` (dev-only advisories)
-- Video Q&A always uses `LLM_PROVIDER`; it cannot stay on Ollama while chat
-  is on Groq
+- Frontend Vercel project `apply-mate` is still linked to the old repo
+  `Hiral1298/apply_mate`: relink to `Hiral1298/ApplyMate` so pushes deploy it
 - Backend image is 1.11 GB (Prisma CLI for migrations); could be slimmed
 - Node.js in the job title is rare in every source (3 jobs in 7 days); most
   Node jobs only name it in the text (59 now). Consider ranking by Node in

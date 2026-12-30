@@ -9,7 +9,7 @@ import { backendUrl } from '../../lib/api';
  * Same-origin /api/* → backend (decisions D-031 and D-033).
  *
  * A Next rewrite cannot do this: it copies every request body into memory and
- * cuts it at 10 MB (proxyClientMaxBodySize), so a 1 GB screen recording would
+ * cuts it at 10 MB (proxyClientMaxBodySize), so a large upload would
  * break (issue I-042), and it stops waiting after 30 s. This handler streams
  * both ways with node:http, never follows redirects (sign-in needs them), has
  * no time limit (Refresh takes 6-8 minutes) and stops the backend call when the

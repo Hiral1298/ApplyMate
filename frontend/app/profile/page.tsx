@@ -76,7 +76,7 @@ function DeleteAccount({ email }: { email: string }) {
   return (
     <section className="card danger-zone" aria-labelledby="delete-title">
       <h2 className="card-title" id="delete-title">Delete my account</h2>
-      <p className="card-sub">Deletes your resume, scores, applications, pasted jobs and screen recordings, and signs you out. This cannot be undone.</p>
+      <p className="card-sub">Deletes your resume, scores, applications and pasted jobs, and signs you out. This cannot be undone.</p>
       <form onSubmit={(event) => void remove(event)} className="mt-4">
         <label className="field">
           <span className="field-label">Type your email to confirm</span>

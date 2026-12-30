@@ -57,6 +57,7 @@ change is listed), **Open**.
 | I-040 | 28 Dec | Build | A stray `}` in CSS broke every page for a few minutes | Fixed |
 | I-054 | 29 Dec | Deploy | Vercel backend 500: Neon had no tables; @napi-rs/canvas not bundled | Fixed |
 | I-055 | 29 Dec | Deploy | Vercel: compressed backend answers unreadable through /api (JSON error on Profile) | Fixed |
+| I-056 | 30 Dec | Build | After deleting a page, `next build` failed on an old `.next/types` | Fixed |
 | I-031 | 24 Dec | Matching | Match lists skills not in the resume | Open |
 | I-032 | 24 Dec | Matching | Junior and fresher roles ranked in | Open |
 
@@ -624,3 +625,13 @@ change is listed), **Open**.
   the forwarder unpacks any answer that still arrives compressed. New test
   "the /api forwarder sends plain JSON" failed before (`content-encoding`
   "gzip") and passes after; Playwright 100 of 100.
+
+### I-056 · After deleting a page, `next build` failed on an old `.next/types`
+- **Seen:** 30 Dec 2026, removing Video Q&A (D-049). `npx tsc --noEmit` and
+  the Playwright build (`next build`) stopped with "Failed to type check":
+  `.next/types/validator.ts: Cannot find module '../../app/video-qa/layout.js'`.
+- **Cause:** `frontend/tsconfig.json` includes `.next/types/**/*.ts`. That
+  folder was left by a build on 28 Dec (builds now go to `.next-e2e` or
+  `.next/dev`), so it still listed the deleted page. Any build reads it.
+- **Fix:** deleted `frontend/.next/types` only (generated; the running dev
+  server uses `.next/dev`). Typecheck clean, Playwright 93 of 93.

@@ -114,6 +114,10 @@ or made to fail with `mockState(request, {...})`, for example
 
 ## Known traps
 
+- **After deleting a page, the build fails in `.next/types`** (I-056).
+  `tsconfig.json` includes `.next/types`, an old build's generated types,
+  which still name the deleted page. Delete `frontend/.next/types` (not
+  `.next/dev` while the dev server runs) and build again.
 - **A backend test that loads one module gets 401 on every route** (I-045).
   There is no global auth guard in it, so `@CurrentUser()` has no user. Call
   `actAsUsers(app)` from `test/helpers/test-user.js` before `app.init()`.

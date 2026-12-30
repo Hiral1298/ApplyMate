@@ -15,7 +15,6 @@ import { ManualJobsModule } from './manual-jobs/manual-jobs.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { ResumesModule } from './resumes/resumes.module.js';
 import { SourcesModule } from './sources/sources.module.js';
-import { VideoQaModule } from './video-qa/video-qa.module.js';
 
 @Module({
   imports: [
@@ -32,7 +31,6 @@ import { VideoQaModule } from './video-qa/video-qa.module.js';
     ManualJobsModule,
     ApplicationsModule,
     EmailDraftsModule,
-    VideoQaModule,
   ],
   controllers: [AppController],
   providers: [AppService],

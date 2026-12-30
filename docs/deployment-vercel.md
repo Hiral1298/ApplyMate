@@ -25,10 +25,10 @@ phone / browser ──https──▶ frontend (Vercel project 1, Next.js)
 | Limit | What ApplyMate does about it |
 |---|---|
 | A Function runs at most 300 s (Hobby) | Refresh and "Score top 20" run as short steps (D-043). Each step stops by 200 s. |
-| A request body is at most 4.5 MB | The resume is read in the browser and only its text is sent. Video Q&A sends one small frame per request; the recording stays on the device (D-044). |
+| A request body is at most 4.5 MB | The resume is read in the browser and only its text is sent. (D-044). |
 | Hobby schedules run at most every 15 minutes, up to 15 minutes late | `vercel.json` calls `/cron/refresh` every 15 minutes (D-046). Each call continues the open refresh pass for up to 200 s, or starts one when the last is 6 h old; most calls only check and return. A pass waiting between calls stays open for 45 minutes. While the job list is open, the page runs steps too. |
 | Schedules: 5,000 runs a month on Hobby | Every 15 minutes is about 2,980 a month. |
-| No lasting disk | Resume and video files are not kept; only their text and results are in the database. |
+| No lasting disk | Resume files are not kept; only their text and results are in the database. |
 | Hobby is for personal, non-commercial use | Fine for you and friends. A paid plan is your decision. |
 
 ## 1. Accounts you create yourself
@@ -100,8 +100,8 @@ Claude never creates accounts or handles keys. You need:
    | `LOCAL_OWNER_EMAIL` | your Google address, if you restored your local data (step 2 B): you then sign in to that data (D-047) |
    | `LLM_PROVIDER` | `openai` |
    | `LLM_BASE_URL` | `https://api.groq.com/openai/v1` |
-   | `LLM_API_KEY`, `LLM_MODEL`, `VISION_MODEL`, `LLM_REASONING_EFFORT` | as in `groq-setup.md` |
-   | `LLM_FALLBACK_API_KEY`, `LLM_FALLBACK_MODEL`, `LLM_FALLBACK_VISION_MODEL` | optional, `groq-setup.md` section 5 |
+   | `LLM_API_KEY`, `LLM_MODEL`, `LLM_REASONING_EFFORT` | as in `groq-setup.md` |
+   | `LLM_FALLBACK_API_KEY`, `LLM_FALLBACK_MODEL` | optional, `groq-setup.md` section 5 |
    | `EMBEDDING_PROVIDER` | `cloudflare` |
    | `EMBEDDING_MODEL` | `@cf/baai/bge-base-en-v1.5` |
    | `EMBEDDING_API_KEY`, `CLOUDFLARE_ACCOUNT_ID` | from Cloudflare |
@@ -163,7 +163,6 @@ the backend.
 | Vercel → backend → **Schedules** | `refresh` listed (every 15 min); run it once by hand, it returns 200 |
 | Neon → **Usage** after a few days | compute hours well inside the free limit (each call wakes the database briefly; if it gets close, change `*/15` to `*/30` in `backend/vercel.json`) |
 | Refresh | ends with jobs from every source; no source "failed" |
-| Video Q&A, a short recording | frames counted in the page, questions answered |
 | Neon SQL editor: the duplicate query in `CLAUDE.md` | zero rows |
 
 ## Troubleshooting

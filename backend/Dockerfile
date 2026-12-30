@@ -5,7 +5,7 @@ WORKDIR /app
 # openssl: Prisma's migration engine checks the OpenSSL version.
 RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-certificates && rm -rf /var/lib/apt/lists/*
 COPY package.json package-lock.json ./
-# ffmpeg-static and Prisma download their Linux binaries in install scripts.
+# Prisma downloads its Linux binaries in an install script.
 RUN npm ci
 COPY . .
 # generate reads prisma.config.ts, which needs a DATABASE_URL; it never connects,
@@ -17,15 +17,14 @@ FROM node:24-bookworm-slim AS run
 RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-certificates && rm -rf /var/lib/apt/lists/*
 ENV NODE_ENV=production \
     PORT=3004 \
-    RESUME_STORAGE_DIR=/data/resumes \
-    VIDEO_STORAGE_DIR=/data/recordings
+    RESUME_STORAGE_DIR=/data/resumes
 WORKDIR /app
 COPY --from=build --chown=node:node /app/package.json /app/package-lock.json /app/prisma.config.ts ./
 COPY --from=build --chown=node:node /app/prisma ./prisma
 COPY --from=build --chown=node:node /app/node_modules ./node_modules
 COPY --from=build --chown=node:node /app/dist ./dist
 # A named volume copies this folder's owner, so "node" can write to it.
-RUN mkdir -p /data/resumes /data/recordings && chown -R node:node /data
+RUN mkdir -p /data/resumes && chown -R node:node /data
 USER node
 EXPOSE 3004
 HEALTHCHECK --interval=15s --timeout=5s --start-period=30s --retries=5 \

@@ -3,12 +3,11 @@ import { AiQueue } from '../ai/ai.queue.js';
 import { MatchService } from '../ai/match.service.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { ResumesService } from '../resumes/resumes.service.js';
-import { VideoQaService } from '../video-qa/video-qa.service.js';
 import { type AuthUser, LOCAL_USER } from './current-user.js';
 
 /**
  * "Delete my account" (decision D-040): the user's rows go first (the database
- * cascade removes resumes, scores, applications, recordings, pasted jobs and
+ * cascade removes resumes, scores, applications, pasted jobs and
  * sessions), then their files. Shared jobs stay.
  */
 @Injectable()
@@ -18,7 +17,6 @@ export class AccountService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly resumes: ResumesService,
-    private readonly videoQa: VideoQaService,
     private readonly queue: AiQueue,
     private readonly matches: MatchService,
   ) {}
@@ -28,13 +26,11 @@ export class AccountService {
     if (typeof confirm !== 'string' || confirm.trim().toLowerCase() !== user.email.toLowerCase()) {
       throw new BadRequestException('Type your email address to confirm.');
     }
-    const videoFiles = await this.videoQa.filesOf(user.id);
     this.queue.dropOwner(user.id);
     this.matches.lastRanking.delete(user.id);
     const deleted = await this.prisma.user.deleteMany({ where: { id: user.id } });
     if (deleted.count === 0) throw new NotFoundException('Account not found');
     await this.resumes.removeFilesOf(user.id);
-    await this.videoQa.removeFiles(videoFiles);
     // No email in the log: the id is enough to trace it.
     this.logger.log(`Account ${user.id} deleted.`);
     return { deleted: true };

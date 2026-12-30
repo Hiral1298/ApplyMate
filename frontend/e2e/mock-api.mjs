@@ -12,20 +12,6 @@ const baseJobs = () => [
 ];
 
 
-const videoQuestions = () => [
-  { question: 'Which Node.js module is used to create an HTTP server?', options: ['fs', 'http', 'path', 'events'], answer: 'http', explanation: 'The built-in http module provides createServer().', answerSource: 'ai', note: null, firstSeenSec: 0, frames: 1 },
-  { question: 'What does the SQL keyword DISTINCT do in a SELECT statement?', options: [], answer: 'It removes duplicate rows from the result.', explanation: 'Only unique rows are returned.', answerSource: 'ai', note: 'Local AI took longer than 120 s and was stopped.', firstSeenSec: 7, frames: 2 },
-];
-// Each list request moves a running recording one stage on, like the real background reader.
-function advanceVideo(item) {
-  if (item.status === 'queued') Object.assign(item, { status: 'reading', progressDone: 1, progressTotal: 3 });
-  else if (item.status === 'reading') Object.assign(item, { status: 'answering', progressDone: 1, progressTotal: 2, frameCount: 3, questions: videoQuestions().map((q) => ({ ...q, answer: null, explanation: '', note: null })) });
-  else if (item.status === 'answering') {
-    if (state.videoQaMode === 'fail') Object.assign(item, { status: 'failed', error: `Ollama model 'qwen2.5vl:7b' is not installed. Run "ollama pull qwen2.5vl:7b".`, questions: [] });
-    else Object.assign(item, { status: 'done', progressDone: 2, questions: videoQuestions() });
-  }
-}
-
 // Same choices as backend/src/profile/profile.ts (PROFILE_OPTIONS).
 const profileOptions = {
   roles: [
@@ -49,7 +35,7 @@ const profileOptions = {
 
 let state;
 function reset() {
-  state = { jobs: baseJobs(), todayEmpty: false, jobsStatus: 200, ollama: 'ready', running: false, scoreDelayMs: 0, scoreMode: 'ok', resume: { id: 'r1', fileName: 'resume.pdf', text: 'Node.js NestJS PostgreSQL', updatedAt: now() }, uploadMode: 'ok', extractMode: 'ai', savedJobs: [], applications: [], videoQa: [], videoQaMode: 'ok', refreshDelayMs: 0, jobsDelayMs: 0, compressLikeVercel: false, compressAlways: false, auth: { mode: 'google', configured: true, authenticated: true, email: 'owner@example.com', onboarded: true }, profile: { roles: ['node-backend'], seniority: 'senior', workModes: ['india', 'visa', 'uae'], country: 'IN' }, accountDeleted: false };
+  state = { jobs: baseJobs(), todayEmpty: false, jobsStatus: 200, ollama: 'ready', running: false, scoreDelayMs: 0, scoreMode: 'ok', resume: { id: 'r1', fileName: 'resume.pdf', text: 'Node.js NestJS PostgreSQL', updatedAt: now() }, uploadMode: 'ok', extractMode: 'ai', savedJobs: [], applications: [], refreshDelayMs: 0, jobsDelayMs: 0, compressLikeVercel: false, compressAlways: false, auth: { mode: 'google', configured: true, authenticated: true, email: 'owner@example.com', onboarded: true }, profile: { roles: ['node-backend'], seniority: 'senior', workModes: ['india', 'visa', 'uae'], country: 'IN' }, accountDeleted: false };
   requests.length = 0;
 }
 const requests = [];
@@ -270,61 +256,6 @@ createServer(async (req, res) => {
       body: `Hi Hiring team,\n\nI would like to apply for the ${job.title} role at ${job.company}.\n\nFrom my resume:\n- Built payment services in Node.js\n\nNotice period: [notice period]\nExpected salary: [expected salary]\n\nBest regards,\nAsha Mehta`,
       wordCount: 40, blanks: ['[notice period]', '[expected salary]'], generatedBy: 'ai', warnings: ['Left out a sentence that is not in your resume: "Led a team of 20"'], facts: {},
     });
-  }
-  if (req.method === 'GET' && url.pathname === '/video-qa') {
-    state.videoQa.filter((entry) => !entry.browser).forEach(advanceVideo);
-    return send(res, 200, state.videoQa);
-  }
-  if (req.method === 'POST' && url.pathname === '/video-qa') {
-    if (state.videoQaMode === 'reject') return send(res, 400, { statusCode: 400, message: 'This file is not a video ApplyMate can read. Use an MP4, MOV, WebM or MKV screen recording.' });
-    const fileName = (body.toString('latin1').match(/filename="([^"]+)"/) ?? [])[1] ?? 'recording.mp4';
-    const item = { id: `vqa-${state.videoQa.length + 1}`, fileName, sizeBytes: body.length, durationSec: 9.07, status: 'queued', progressDone: 0, progressTotal: 0, frameCount: 0, error: null, questions: [], createdAt: now() };
-    state.videoQa.unshift(item);
-    return send(res, 201, item);
-  }
-  // Read in the browser (serverless, D-044): frames one per request, then one answer per request.
-  if (req.method === 'POST' && url.pathname === '/video-qa/browser') {
-    const input = JSON.parse(body.toString() || '{}');
-    const item = { id: `vqa-${state.videoQa.length + 1}`, fileName: input.fileName, sizeBytes: input.sizeBytes, durationSec: input.durationSec, status: 'reading', progressDone: 0, progressTotal: input.frameCount, frameCount: input.frameCount, error: null, questions: [], createdAt: now(), browser: true };
-    state.videoQa.unshift(item);
-    state.framesSeen = [];
-    return send(res, 201, item);
-  }
-  const vqaStep = url.pathname.match(/^\/video-qa\/([^/]+)\/(frame|frames-done|answer-step)$/);
-  if (req.method === 'POST' && vqaStep) {
-    const item = state.videoQa.find((entry) => entry.id === vqaStep[1]);
-    if (!item) return send(res, 404, { message: 'Recording not found' });
-    const input = JSON.parse(body.toString() || '{}');
-    if (vqaStep[2] === 'frame') {
-      state.framesSeen.push({ seconds: input.seconds, imageLength: input.image.length, jpeg: input.image.startsWith('/9j/'), bodyBytes: body.length });
-      item.progressDone += 1;
-      return send(res, 201, { questions: [{ question: 'Which colour is the screen?', options: ['red', 'blue'], seconds: input.seconds }], unreadable: false });
-    }
-    if (vqaStep[2] === 'frames-done') {
-      const first = input.found[0];
-      item.questions = first ? [{ question: first.question, options: first.options, answer: null, explanation: '', answerSource: 'ai', note: null, firstSeenSec: first.seconds, frames: input.found.length }] : [];
-      Object.assign(item, { status: item.questions.length ? 'answering' : 'done', progressDone: 0, progressTotal: item.questions.length });
-      return send(res, 201, item);
-    }
-    const question = item.questions[item.progressDone];
-    if (question) Object.assign(question, { answer: 'blue', explanation: 'The screen turns blue at 2 s.' });
-    item.progressDone += 1;
-    if (item.progressDone >= item.progressTotal) item.status = 'done';
-    return send(res, 201, item);
-  }
-  const vqaRetry = url.pathname.match(/^\/video-qa\/([^/]+)\/retry$/);
-  if (req.method === 'POST' && vqaRetry) {
-    const item = state.videoQa.find((entry) => entry.id === vqaRetry[1]);
-    if (!item) return send(res, 404, { message: 'Recording not found' });
-    state.videoQaMode = 'ok';
-    Object.assign(item, { status: 'queued', error: null, progressDone: 0, progressTotal: 0, questions: [] });
-    return send(res, 201, item);
-  }
-  const vqaItem = url.pathname.match(/^\/video-qa\/([^/]+)$/);
-  if (req.method === 'DELETE' && vqaItem) {
-    const before = state.videoQa.length;
-    state.videoQa = state.videoQa.filter((entry) => entry.id !== vqaItem[1]);
-    return before === state.videoQa.length ? send(res, 404, { message: 'Recording not found' }) : send(res, 200, { deleted: true });
   }
   if (url.pathname === '/__mock/saved') return send(res, 200, state.savedJobs);
   send(res, 404, { message: 'Not found' });

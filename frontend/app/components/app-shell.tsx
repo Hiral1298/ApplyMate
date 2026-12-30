@@ -1,21 +1,20 @@
 'use client';
 
 import Link from 'next/link';
-import { Briefcase, Compass, FileText, LogOut, MonitorPlay, Moon, Sparkles, SquarePlus, Sun, UserRound, type LucideIcon } from 'lucide-react';
+import { Briefcase, Compass, FileText, LogOut, Moon, Sparkles, SquarePlus, Sun, UserRound, type LucideIcon } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useEffect, type ReactNode } from 'react';
 import { fetchAuth, signOut, useAuth } from '../lib/auth';
 import { useLocalValue } from '../lib/local-store';
 import { Logo } from './logo';
 
-export type NavKey = 'discover' | 'matches' | 'applications' | 'add-job' | 'video-qa' | 'resume' | 'profile';
+export type NavKey = 'discover' | 'matches' | 'applications' | 'add-job' | 'resume' | 'profile';
 
 const NAV: Array<{ key: NavKey; href: string; Icon: LucideIcon; label: string; short?: string }> = [
   { key: 'discover', href: '/', Icon: Compass, label: 'Discover' },
   { key: 'matches', href: '/?sort=match', Icon: Sparkles, label: 'Matches' },
   { key: 'applications', href: '/applications', Icon: Briefcase, label: 'Applications', short: 'Tracker' },
   { key: 'add-job', href: '/add-job', Icon: SquarePlus, label: 'Add job' },
-  { key: 'video-qa', href: '/video-qa', Icon: MonitorPlay, label: 'Video Q&A' },
   { key: 'resume', href: '/resume', Icon: FileText, label: 'Resume' },
 ];
 

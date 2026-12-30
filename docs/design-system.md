@@ -156,7 +156,6 @@ not "lever:gohighlevel".
   - Matches: Sparkles
   - Applications: Briefcase
   - Add job: SquarePlus
-  - Video Q&A: MonitorPlay
   - Resume: FileText
   - Theme: Moon / Sun
 
@@ -174,7 +173,7 @@ Every screen that loads data shows all four states:
 4. **Done:** the data, and an `.ok` notice for actions ("Saved.", "Resume
    uploaded and active.").
 
-Long jobs (refresh, scoring, video reading) keep the old data visible and show
+Long jobs (refresh, scoring) keep the old data visible and show
 progress next to it (issue I-016).
 
 ## 7. Forms

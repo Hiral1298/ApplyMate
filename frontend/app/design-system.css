@@ -141,22 +141,6 @@ textarea.input { resize: vertical; line-height: 1.55; }
 .app-item .app-meta { margin: 0; color: var(--text-muted); font-size: 14px; }
 .app-item .app-notes { grid-column: 1 / -1; }
 
-/* ---------- Video Q&A ---------- */
-.vqa-list { list-style: none; padding: 0; margin: var(--space-4) 0 0; display: grid; gap: var(--space-2); }
-.vqa-row { border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-3); background: var(--surface); }
-.vqa-row.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-.vqa-pick small, .vqa-time, .vqa-why, .vqa-options li span { color: var(--text-muted); }
-.vqa-options li { border-color: var(--border); }
-.vqa-options li.correct { border-color: var(--ok-fg); background: var(--ok-bg); color: var(--ok-fg); }
-.vqa-options li.correct span { color: var(--ok-fg); }
-.vqa-answer { border-left-color: var(--accent); }
-.vqa-error { color: var(--bad-fg); }
-.vqa-note { background: var(--warn-bg); color: var(--warn-fg); }
-.vqa-questions { padding-left: 0; list-style: none; counter-reset: q; gap: var(--space-5); margin: 0; }
-.vqa-question { counter-increment: q; padding-top: var(--space-4); border-top: 1px solid var(--border); }
-.vqa-question:first-child { padding-top: 0; border-top: 0; }
-.vqa-question h3::before { content: counter(q) ". "; color: var(--text-muted); }
-
 /* ---------- Modal in dark mode ---------- */
 .dark-shell .modal { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
 .dark-shell .modal-actions button { background: var(--primary-bg); color: var(--primary-fg); }
@@ -236,7 +220,6 @@ textarea.input { resize: vertical; line-height: 1.55; }
 /* Tailwind's reset removes list markers; content lists keep them. */
 ul.detail-list, .notice ul, .job-description ul { list-style: disc; }
 ol.detail-list, .job-description ol { list-style: decimal; }
-.vqa-pick .badge { align-self: start; }
 
 /* Loading cards: a reload hint that appears after 20 s without JavaScript (issue I-033). */
 .stale-hint { margin: var(--space-3) 0 0; max-width: 46ch; font-size: var(--text-sm); color: var(--text-muted); visibility: hidden; animation: stale-hint-show 0s linear 20s forwards; }

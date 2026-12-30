@@ -103,7 +103,7 @@ test('the browser only calls its own address under /api, never the backend direc
   await mockState(request);
   const calls: string[] = [];
   page.on('request', (req) => calls.push(req.url()));
-  for (const path of ['/', '/?sort=match', '/applications', '/resume', '/video-qa', '/jobs/job-scored']) {
+  for (const path of ['/', '/?sort=match', '/applications', '/resume', '/profile', '/jobs/job-scored']) {
     await page.goto(path);
     await expect(page.locator('h1')).toBeVisible();
   }

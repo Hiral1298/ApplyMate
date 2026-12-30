@@ -52,7 +52,7 @@ test.describe('Job details page (/jobs/[id])', () => {
     await page.goto('/jobs/job-unscored');
     const sidebar = page.getByRole('complementary', { name: 'Primary navigation' });
     await expect(sidebar.getByRole('link', { name: /Discover/ })).toHaveAttribute('aria-current', 'page');
-    await expect(sidebar.getByRole('link', { name: /Video Q&A/ })).toBeVisible();
+    await expect(sidebar.getByRole('link', { name: /Resume/ })).toBeVisible();
     await expect(page.locator('main.dark-shell')).toBeVisible();
     await expect(page.getByRole('region', { name: 'Apply' })).toBeVisible();
     await expect(page.getByRole('region', { name: 'Trust reasons' })).toContainText('Known source API');

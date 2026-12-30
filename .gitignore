@@ -15,7 +15,7 @@ coverage/
 *.log
 .DS_Store
 
-# Screen recordings (Video Q&A)
+# Screen recordings (Video Q&A, removed in D-049; old files stay on disk)
 /storage/recordings/
 
 # Database backups (contain all saved data)

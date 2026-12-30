@@ -22,7 +22,7 @@ export function runMode(env: NodeJS.ProcessEnv = process.env): RunMode {
  * temporary folder, which is lost between requests: there the text is what
  * counts (it is in the database), and Part 6 stops sending files (D-043).
  */
-export function defaultStorageDir(projectDir: string, name: 'resumes' | 'recordings', env: NodeJS.ProcessEnv = process.env): string {
+export function defaultStorageDir(projectDir: string, name: 'resumes', env: NodeJS.ProcessEnv = process.env): string {
   return runMode(env) === 'serverless' ? join(tmpdir(), 'applymate', name) : join(projectDir, 'storage', name);
 }
 

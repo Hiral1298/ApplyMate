@@ -14,7 +14,6 @@ const SECTIONS: { title: string; points: string[] }[] = [
       'Your profile: the roles you want, your experience level and where you can work.',
       'Your resume file and the text read from it, and the match scores worked out from it.',
       'Your application tracker and the jobs you paste in. Email drafts are made when you ask and are not kept.',
-      'Screen recordings you upload to Video Q&A, with the questions and answers found in them.',
       'A sign-in session (a cookie), which lasts 30 days or until you sign out. The server keeps only a hash of it.',
     ],
   },
@@ -22,7 +21,6 @@ const SECTIONS: { title: string; points: string[] }[] = [
     title: 'What it sends to other services',
     points: [
       'Your resume text and the text of a job go to the AI service the operator chose (for example Groq, OpenRouter or Cloudflare Workers AI, or a model on the same server), to score the match and to write drafts.',
-      'Frames from a Video Q&A recording go to the same AI service, to read the questions on screen.',
       'Google, only to sign you in.',
       'Nothing else. There are no ads, no analytics and no tracking scripts, and your data is not sold or shared.',
     ],
@@ -38,7 +36,7 @@ const SECTIONS: { title: string; points: string[] }[] = [
   {
     title: 'Deleting your data',
     points: [
-      'Profile → Delete my account removes your account and everything in it at once: profile, resume files, scores, tracker, pasted jobs, recordings and sessions.',
+      'Profile → Delete my account removes your account and everything in it at once: profile, resume files, scores, tracker, pasted jobs and sessions.',
       'Jobs fetched from public job boards are shared by everyone and are not part of your account.',
       'Database backups made by the operator may keep a copy until they are replaced.',
     ],

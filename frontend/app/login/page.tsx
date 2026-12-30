@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Briefcase, ChevronDown, FileText, Mail, MapPin, MonitorPlay, RefreshCw, ShieldCheck, Sparkles, SquarePlus, UserPlus, type LucideIcon } from 'lucide-react';
+import { Briefcase, ChevronDown, FileText, Mail, MapPin, RefreshCw, ShieldCheck, Sparkles, SquarePlus, UserPlus, UserRound, type LucideIcon } from 'lucide-react';
 import { Suspense } from 'react';
 import { AppShell } from '../components/app-shell';
 import { BarActions, CtaButton, RedirectIfSignedIn, SignInCard } from './sign-in';
@@ -17,7 +17,7 @@ const FEATURES: Array<{ Icon: LucideIcon; title: string; text: string }> = [
   { Icon: Briefcase, title: 'Application tracker', text: 'Mark jobs as applied, set follow-up dates, and see at a glance what is overdue.' },
   { Icon: SquarePlus, title: 'Add any job', text: 'Paste a post from LinkedIn or Naukri. ApplyMate pulls out the details, labels it and scores it too.' },
   { Icon: Mail, title: 'Email drafts', text: 'A short note to the recruiter that uses only facts from your resume.' },
-  { Icon: MonitorPlay, title: 'Video Q&A', text: 'Upload a screen recording of a quiz and get each question with an AI answer to check.' },
+  { Icon: UserRound, title: 'Jobs that fit you', text: 'Pick the roles you want, your experience level and where you can work. Mid and senior profiles never see junior roles.' },
 ];
 
 const STEPS = [
@@ -34,7 +34,7 @@ const SHOTS = [
 
 const FAQ = [
   { q: 'Is ApplyMate free?', a: 'Yes. It runs on the free plans of its hosting and AI services. When the AI is busy, scoring waits and tries again.' },
-  { q: 'Who can see my resume and applications?', a: 'Only you. Each account’s resume, scores, applications, pasted jobs and recordings are private. To score jobs, the text of your resume is sent to the AI service this server uses.' },
+  { q: 'Who can see my resume and applications?', a: 'Only you. Each account’s resume, scores, applications and pasted jobs are private. To score jobs, the text of your resume is sent to the AI service this server uses.' },
   { q: 'Where do the jobs come from?', a: 'From official public APIs and company job boards, such as Himalayas, Remotive, Remote OK, Greenhouse, Lever and Ashby. ApplyMate never scrapes websites. Jobs from LinkedIn or Naukri can be pasted by hand.' },
   { q: 'Does ApplyMate apply for me?', a: 'No. Apply opens the employer’s own page. You apply there, then mark it in the tracker.' },
   { q: 'Who is it for?', a: 'Software developers looking for remote jobs or jobs with visa support. For now, the eligibility labels assume you live in India.' },

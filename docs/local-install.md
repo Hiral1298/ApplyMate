@@ -8,8 +8,8 @@ off: you are the built-in `local` user. Decision D-045.
 - **Node.js 22 or newer** (https://nodejs.org). Check: `node -v`.
 - **Docker Desktop**, started (it runs the database).
 - **Ollama** (https://ollama.com), started, for the local AI. Without it
-  the job list, filters and tracker still work, but AI scores, email
-  drafts and Video Q&A do not. Or use a free cloud AI: `groq-setup.md`.
+  the job list, filters and tracker still work, but AI scores and email
+  drafts do not. Or use a free cloud AI: `groq-setup.md`.
 - About 15 GB of free disk for the AI models.
 
 ## Install

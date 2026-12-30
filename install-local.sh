@@ -55,7 +55,7 @@ else
   printf 'BACKEND_URL=http://localhost:3004\n' > frontend/.env.local
   echo "frontend/.env.local created (BACKEND_URL=http://localhost:3004)"
 fi
-mkdir -p storage/resumes storage/recordings backups
+mkdir -p storage/resumes backups
 
 step "3/7 Database (Postgres with pgvector in Docker, port 5433)"
 docker compose up -d postgres
@@ -79,7 +79,7 @@ step "6/7 AI models (Ollama)"
 if [ "$SKIP_MODELS" -eq 1 ]; then
   echo "Skipped (--skip-models)."
 elif ! command -v ollama >/dev/null; then
-  echo "Ollama is not installed, so AI scores, drafts and Video Q&A will not work yet."
+  echo "Ollama is not installed, so AI scores and drafts will not work yet."
   echo "Install it from https://ollama.com, then run this script again."
   echo "Or use a free cloud AI instead: docs/groq-setup.md"
 else
@@ -90,7 +90,7 @@ else
   setting() { local v; v="$(grep -E "^$1=" backend/.env | tail -1 | cut -d= -f2- | tr -d '"' || true)"; echo "${v:-$2}"; }
   models=""
   if [ "$(setting LLM_PROVIDER ollama)" = "ollama" ]; then
-    models="$(setting LLM_MODEL qwen3:8b) $(setting VISION_MODEL qwen2.5vl:7b)"
+    models="$(setting LLM_MODEL qwen3:8b)"
   fi
   if [ "$(setting EMBEDDING_PROVIDER ollama)" = "ollama" ]; then
     models="$models $(setting EMBEDDING_MODEL nomic-embed-text)"
@@ -102,7 +102,7 @@ else
     if ollama list | awk 'NR>1 {print $1}' | grep -qxF "$wanted"; then
       echo "$model: already installed"
     else
-      echo "$model: downloading (several GB for chat and vision models)"
+      echo "$model: downloading (several GB for a chat model)"
       ollama pull "$model"
     fi
   done

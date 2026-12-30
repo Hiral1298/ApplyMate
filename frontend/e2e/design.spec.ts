@@ -6,9 +6,8 @@ const SCREENS = [
   { path: '/resume', nav: /Resume/, title: 'Your resume' },
   { path: '/applications', nav: /Applications/, title: 'Applications' },
   { path: '/add-job', nav: /Add job/, title: 'Add a job' },
-  { path: '/video-qa', nav: /Video Q&A/, title: 'Video Q&A' },
   { path: '/jobs/job-scored', nav: /Discover/, title: 'Senior Node.js Engineer' },
-  // Profile is the person button next to the theme and Sign out (not one of the six pages).
+  // Profile is the person button next to the theme and Sign out (not one of the five pages).
   { path: '/profile', nav: /^Profile$/, title: 'Your profile', inFoot: true },
 ];
 
@@ -39,17 +38,19 @@ test.describe('Design system: every screen matches the dashboard', () => {
       await page.goto(screen.path);
       await expect(page.getByRole('heading', { level: 1, name: screen.title })).toBeVisible();
       const nav = page.getByRole('complementary', { name: 'Primary navigation' }).getByRole('navigation');
-      for (const name of ['Discover', 'Matches', 'Applications', 'Add job', 'Video Q&A', 'Resume']) {
+      for (const name of ['Discover', 'Matches', 'Applications', 'Add job', 'Resume']) {
         await expect(nav.getByRole('link', { name: new RegExp(name) })).toBeAttached();
         await expect(nav.getByRole('link', { name: new RegExp(name) })).not.toHaveCSS('display', 'none');
       }
+      // Video Q&A was removed (D-049): no link to it anywhere.
+      await expect(page.getByRole('link', { name: /Video Q&A/ })).toHaveCount(0);
       const current = screen.inFoot ? page.getByRole('complementary', { name: 'Primary navigation' }).getByRole('link', { name: screen.nav }) : nav.getByRole('link', { name: screen.nav });
       await expect(current).toBeInViewport({ ratio: 0.95 });
       // A bottom tab bar: fixed to the bottom edge, no sideways scrolling, SVG icons (not text symbols).
       const bar = await nav.boundingBox();
       expect(Math.round((bar?.y ?? 0) + (bar?.height ?? 0))).toBe(844);
       expect(await nav.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0);
-      await expect(nav.locator('a svg')).toHaveCount(6);
+      await expect(nav.locator('a svg')).toHaveCount(5); // five pages since Video Q&A was removed (D-049)
       await expect(page.getByRole('button', { name: 'Toggle dark mode' })).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
     }
@@ -61,7 +62,7 @@ test.describe('Design system: every screen matches the dashboard', () => {
       await page.goto(screen.path);
       const sidebar = page.getByRole('complementary', { name: 'Primary navigation' }).filter({ visible: true });
       await expect(sidebar.locator('.brand svg.brand-logo')).toBeVisible();
-      await expect(sidebar.locator('nav a svg')).toHaveCount(6);
+      await expect(sidebar.locator('nav a svg')).toHaveCount(5);
       const text = await page.locator('main').filter({ visible: true }).innerText();
       expect(text).not.toMatch(/[⌁♢⌑▤◎◆↗↻☾⇪]/);
     }

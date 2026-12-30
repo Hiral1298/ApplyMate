@@ -6,7 +6,7 @@ models. Groq is the default cloud choice: it has a free tier and is fast.
 Decision D-034. The code is in `backend/src/ai/`.
 
 **Privacy:** with Groq, job posts and your resume text are sent to Groq for
-scoring, email drafts and Video Q&A. With Ollama, nothing leaves your
+scoring and email drafts. With Ollama, nothing leaves your
 computer.
 
 ## 1. Create a key
@@ -29,9 +29,6 @@ curl -s https://api.groq.com/openai/v1/models -H "Authorization: Bearer $GROQ_KE
   of writing, for example, `qwen/qwen3-32b` (set
   `LLM_REASONING_EFFORT=none` to turn its thinking off, like `qwen3:8b`
   locally) or `llama-3.3-70b-versatile`.
-- **Vision** (`VISION_MODEL`, for Video Q&A): a model that accepts images,
-  for example a Llama 4 Scout model if it is listed. Without one, keep
-  Video Q&A on Ollama (see step 4).
 
 ## 3. Settings
 
@@ -43,7 +40,6 @@ LLM_BASE_URL=https://api.groq.com/openai/v1
 LLM_API_KEY=...
 LLM_MODEL=qwen/qwen3-32b
 LLM_REASONING_EFFORT=none
-VISION_MODEL=...
 ```
 
 Restart the backend. The dashboard's AI status shows "Groq (chat) and
@@ -65,9 +61,6 @@ any CPU; the Docker setup includes an Ollama container for it).
   resumes and the last 7 days of jobs (the old ones are never compared with
   the new ones).
 
-Video Q&A on Ollama while chat is on Groq is not possible yet: both use
-`LLM_PROVIDER`.
-
 ## Free tier limits
 
 Groq's free tier limits requests and tokens per minute and per day. When a
@@ -83,19 +76,16 @@ fails, ApplyMate tries the backup once, straight away (no 30 s wait).
 1. Create a key at https://openrouter.ai/keys (you do this yourself; free
    models need no card).
 2. Pick models whose id ends in `:free` at https://openrouter.ai/models
-   (filter "Free"; the list changes). One for text, and one that accepts
-   images for Video Q&A.
+   (filter "Free"; the list changes). One for text is enough.
 3. Settings:
 
    ```sh
    LLM_FALLBACK_BASE_URL=https://openrouter.ai/api/v1   # the default
    LLM_FALLBACK_API_KEY=<your OpenRouter key>
    LLM_FALLBACK_MODEL=<a :free text model>
-   LLM_FALLBACK_VISION_MODEL=<a :free model with image input>   # optional
    ```
 
-With no `LLM_FALLBACK_MODEL` there is no backup. Without a vision model,
-Video Q&A frames are not sent to the backup. A wrong model name or a
+With no `LLM_FALLBACK_MODEL` there is no backup. A wrong model name or a
 refused key never goes to the backup: fix the setting instead. The AI
 status (`GET /api/ai/status`) shows `fallbackProvider`.
 
@@ -103,8 +93,7 @@ status (`GET /api/ai/status`) shows `fallbackProvider`.
 
 The free tiers are shared by everyone on the server. `AI_DAILY_LIMIT=50`
 lets each user make 50 AI chat calls a day (scoring one job, one email
-draft, one pasted job, and each frame or answer in Video Q&A count one
-each). It resets at midnight India time. Empty or `0` means no limit. The
+draft, and one pasted job count one each). It resets at midnight India time. Empty or `0` means no limit. The
 built-in `local` user is never limited. A user at the limit sees "You have
 used today's 50 AI requests. More after midnight, India time." The AI
 status shows `aiCallsToday` and `aiDailyLimit`.
@@ -117,7 +106,6 @@ shared by 20 users is 50 each.
 ```sh
 LLM_PROVIDER=ollama
 LLM_MODEL=qwen3:8b
-VISION_MODEL=qwen2.5vl:7b
 ```
 
 ## Sources

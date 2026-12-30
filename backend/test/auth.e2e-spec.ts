@@ -41,7 +41,6 @@ function fakePrisma() {
       },
     },
     resume: { findFirst: async () => null },
-    videoQa: { findMany: async () => [] },
   };
 }
 
